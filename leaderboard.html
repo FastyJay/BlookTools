@@ -28,7 +28,7 @@ body{font-family:'Nunito',sans-serif;font-weight:800;min-height:100vh;overflow-x
 .container{width:92%;max-width:1100px;margin:0 auto}
 .fab{position:fixed;top:18px;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accent-dark);cursor:pointer;font-size:18px;z-index:250}
 .fab:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accent-dark)}
-#menuBtn{left:18px}#muteBtn{right:18px}
+#muteBtn{right:18px}
 .card{background:var(--accent);border:6px solid rgba(255,255,255,.2);border-radius:12px;box-shadow:4px 4px rgba(0,0,0,.2);color:#fff}
 .stats-overview{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:920px;margin:0 auto 22px}
 .pill{padding:14px 20px;text-align:center;min-width:120px;flex:1;max-width:210px}
@@ -353,7 +353,6 @@ try{var t=localStorage.getItem('blooktools_theme');if(t&&t!=='normal'){document.
 <div id="fx" aria-hidden="true"><canvas id="fwc"></canvas></div>
 <noscript><div class="card" style="max-width:600px;margin:40px auto;padding:20px;text-align:center">BlookTools needs JavaScript to show live stats.</div></noscript>
 
-<button id="menuBtn" class="fab" type="button" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
 <button id="muteBtn" class="fab" type="button" aria-label="Mute sound effects"><i id="muteIcon" class="fa-solid fa-volume-high"></i></button>
 
 <div id="ov" class="ov"></div>
@@ -457,7 +456,7 @@ const L=[
 ["Blooket","PlayBlooket","https://www.youtube.com/@PlayBlooket","https://yt3.googleusercontent.com/ytc/AIdro_n9MuS8YZrvKTzvVPJhLaRlgDjUouMy9flhM8rbKox6epI=s800-c-k-c0x00ffffff-no-rj"],
 ["Unblooked","unblooked","https://www.youtube.com/@unblooked","https://yt3.googleusercontent.com/w_Hs7-L_VL_uZGxhSfncFe7aZfhRjkP5O1BF2NjukAKYbGfSeFcLeCYTDfyfNnRH95l32Aj6DA=s800-c-k-c0x00ffffff-no-rj"],
 ["Monkey Master","MonkeyMasterYT","https://www.youtube.com/@MonkeyMasterYT","https://yt3.ggpht.com/vHPdt2TV8_lN5eYY6ODGprTOb2rLt9Z0PHCA8I5n0vwvcvzrFCo-0ZC3B9MR7M16hyZMcIgT4miW-w=s400-c-fcrop64=1,38000000c7ffffff-rw-nd-v1"],
-["Lag0n","Lag0n4","https://www.youtube.com/@Lag0n4","https://yt3.googleusercontent.com/sGMDSWtF1ljfF1LvdvSfWvvHUaDFY7xiqhNZHawJ-Kz-pLvMcd2sf3HkX3ojPe7XIAOHxgAzkm4=s800-c-k-c0x00ffffff-no-rj"],
+["Lag0n","Lag0n4","https://www.youtube.com/@Lag0n4","https://yt3.googleusercontent.com/julFl0T-gE3UE_W_PQLYLc_X4EDaOhsPl6vD-qAQ44qy_NgDgyWs-j9--HAadCfn3zhp05xfRg=s800-c-k-c0x00ffffff-no-rj"],
 ["Blooket Ace","blooketace","https://www.youtube.com/@blooketace","https://yt3.googleusercontent.com/qfQMmUYa3shmyhWigiZwO0T-shBfKTJ09Nv1L9W3dUQWuIhlNGk6ZGGC14Yqz1uaMmLmrm25=s800-c-k-c0x00ffffff-no-rj"],
 ["FastyJay","FastyJay","https://www.youtube.com/@FastyJay","https://yt3.googleusercontent.com/VuM8z5VYXi_TIw7dr0z5mg9O6fwzy8lzOGUFTR63zmciyPMVzB8ORpnSAwdcs_AUISyBHH0K=s800-c-k-c0x00ffffff-no-rj"],
 ["theblooketgamer","theblooketgamer","https://www.youtube.com/@theblooketgamer","https://yt3.googleusercontent.com/IbwGyfwHd4-lH4gA69Uns3iHqwO9VnyM4azJEca1sjiRn2yEzZf5vDBbs0zC4hjvEzK4en3L=s800-c-k-c0x00ffffff-no-rj"],
@@ -472,10 +471,10 @@ const L=[
 ["Twisted Bread","TwistedBread","https://www.youtube.com/@TwistedBread","https://yt3.googleusercontent.com/RFzqZI0f0iEEDVO7eub262ajY7d_AHG0TaYHvG_AF19tecRVqelU4WVgF2DPLYHE6AGDzPkG8bY=s256-c-k-c0x00ffffff-no-rj"],
 ["Pig55","Pig_55","https://www.youtube.com/@Pig_55","https://yt3.googleusercontent.com/D8v4jgmppYAy3lseL7_c_TUXZLiKKEiTe2j_xNbQW1EW9l57wGHuNvlPoB4k6r9OukttkjGiy3I=s256-c-k-c0x00ffffff-no-rj"],
 ["Blooket Elite","BlooketEliteIsEatingYourFries","https://www.youtube.com/@BlooketEliteIsEatingYourFries","https://yt3.googleusercontent.com/dK4xmnwEWzflE11UaFoy_KMR5amTBVofIz02wbU5KgiI1DVJpKnZcU2I6buwgbmLtckYi1zv9g=s256-c-k-c0x00ffffff-no-rj"],
-["Turtelix","TurtelixYT","https://www.youtube.com/@TurtelixYT","https://mathuniverse.online/turtelix.png"],
+["Turtelix","TurtelixYT","https://www.youtube.com/@TurtelixYT","https://yt3.googleusercontent.com/NpQWymyF7p75tokBKNl2TdqhmuejQIm7y5A1WPtlC8JuAIL7Kc8NFft-OCmNyG9TG2B0FY-B=s800-c-k-c0x00ffffff-no-rj"],
 ["Green astronaut","ThegreenastronautYT","https://www.youtube.com/@ThegreenastronautYT","https://yt3.googleusercontent.com/5HAD5jYBrkxa1xkRDbAYULmxszJQprUc-nPkjIJL1ImCQdrIuxb_2Y4MwIgwV_JDt2J2Ab2wUw=s256-c-k-c0x00ffffff-no-rj"],
 ["Blooket Warrior","BlooketWarriorYT","https://www.youtube.com/@BlooketWarriorYT","https://yt3.googleusercontent.com/it5rmpwxDWxJktHp4E3KWslikkQQ9xuWFpJ-kvVAQdnEAy_aTriFrRthtJmV_LzfZ1ib_--rOg=s800-c-k-c0x00ffffff-no-rj"],
-["Breadblook","Breadblook","https://www.youtube.com/@Breadblook","https://yt3.googleusercontent.com/nloz_XYdmGgSjso0JL6s_jMuSvCFsHHFIaIO3Arp3QkCJ8fWqRLGzWApLCjy3eiq2kEniTH7u9I=s256-c-k-c0x00ffffff-no-rj"],
+["Breadblook","Breadblook","https://www.youtube.com/@Breadblook","https://yt3.googleusercontent.com/wbX1Jpx98sdITz7hx7qoSECT2XEDGEhLiFlGGrxgyRlfFmOD1xBEwYWAbg3VfmLc1HRSWuf88-w=s800-c-k-c0x00ffffff-no-rj"],
 ["TOBP Blooket","ThatOneBlooketPlayer","https://www.youtube.com/@ThatOneBlooketPlayer","https://yt3.googleusercontent.com/ehoKyf4WeApkzFwTBx5jlB1CkZb5EejtkVvWMZGaVm41HAd7qBog2pmhhPtSI6ceH2WZWOREcqU=s256-c-k-c0x00ffffff-no-rj"],
 ["YouLostMan","YouLostMan","https://www.youtube.com/@YouLostMan","https://yt3.googleusercontent.com/VUW4XPzxbAW7jvsmJwvrIxCnYZ4ZFzGYjo87k7k2SvuOmMONcNcv4dzz2RvOV40D7vEkklJmCBs=s800-c-k-c0x00ffffff-no-rj"],
 ["Peetwick","PeetWickYT","https://www.youtube.com/@PeetWickYT","https://yt3.googleusercontent.com/XupwnkZIgVmXhVelkGEtqKPSbwtRlQrmF3a1gqk1w4qhzJkfOllwwMQX0Egiss2cMPhfoFbMBQ=s800-c-k-c0x00ffffff-no-rj"],
@@ -505,12 +504,12 @@ const L=[
 ["Redkit","Redkit_official","https://www.youtube.com/@Redkit_official","https://yt3.googleusercontent.com/kz_FVJ-NwB4I0AajOBUkRQuV2V02r1tEoqJ3NqFFOZlSg3roGVtSeJhaNJAaYy_Yl7cPXKqmog=s256-c-k-c0x00ffffff-no-rj"],
 ["Spideycraz","spideygod37","https://www.youtube.com/@spideygod37","https://yt3.googleusercontent.com/xTUHUV4XHSlfgXDKdNcVdd4aGjuOwzq_bWFPD2oBNPlyfQP6Qy3QJLYgtvJN1AVCttZpeKrH=s256-c-k-c0x00ffffff-no-rj"],
 ["prasanna27","prasanna27-blook","https://www.youtube.com/@prasanna27-blook","https://yt3.googleusercontent.com/cc_RhZBtv3betmir8fdLSgyQYZ7kYC-x5VlwFxNUSJABYLRNOlrTtq5obVVnr-14umpZ-rq-OQ=s256-c-k-c0x00ffffff-no-rj"],
-["eculpaltry","eculpaltry","https://www.youtube.com/@eculpaltry","https://yt3.googleusercontent.com/5NIy9juKhJtvsMf_tMHS6sQP0BLGhmMRr8qCmq_MFFU36uzJdlrHh2JZGs7CvYxzRHy8BxwvCw=s900-c-k-c0x00ffffff-no-rj"],
+["eculpaltry","eculpaltry","https://www.youtube.com/@eculpaltry","https://yt3.googleusercontent.com/2IozT33UkKjOMC8buKpEGCSTd4T7MzBb9i3ImD_0snP_B5RYUMA8t5E2al0j4dEATWjXA7iX0w=s800-c-k-c0x00ffffff-no-rj"],
 ["VBlooket Master","UCoZtOct-DNv6-yhUuTNRKzA","https://www.youtube.com/channel/UCoZtOct-DNv6-yhUuTNRKzA","https://yt3.googleusercontent.com/ITdFbEu2CfeoPEWsNCW60s_K9LsMEb-hDTrclFhQYJ9TYchUhypMj9Bx6oCXpo4pnw9esprb40I=s800-c-k-c0x00ffffff-no-rj"],
 ["Ben Stewart","benstewart6020","https://www.youtube.com/@benstewart6020","https://yt3.googleusercontent.com/iLsJ4N_a5ngPBxnuueywuzSAhjcNWKs_EcvI5bmX0fG7c0a_8jQeCBsLApuGg5hK9zJ0ax5MSw=s800-c-k-c0x00ffffff-no-rj"],
 ["GilbyWorldYT 2.0","GilbyWorldYT2.0","https://www.youtube.com/@GilbyWorldYT2.0","https://yt3.googleusercontent.com/cyIz-Lnb2HL-jsEvcm8uukB5RqGY7ECnGEzToTu5-UgRcpzmA56ME6m-SbE2hLPh4SLMXr2dMg=s800-c-k-c0x00ffffff-no-rj"],
 ["Proking","Prokingplaysblooket","https://www.youtube.com/@Prokingplaysblooket","https://yt3.googleusercontent.com/fREe0n3uTWXkFTzeYjMWIuGgb4OqGS4I9LZ9-eAz86bN-fqAaB_8T3vWzuLW1sDB05CFI4dW1g=s256-c-k-c0x00ffffff-no-rj"],
-["Prettilet", "Prettilet", "https://www.youtube.com/@Prettilet", "https://yt3.googleusercontent.com/5B0r5lGIxCCa-l-ng6w0Yi0QHVfZ5U2lG0HjD6ouMobW2-KWnA_WsBfq6onKDzYx1-fH8qQB=s800-c-k-c0x00ffffff-no-rj"],
+["Pretti", "Prettilet", "https://www.youtube.com/@Prettilet", "https://yt3.googleusercontent.com/5B0r5lGIxCCa-l-ng6w0Yi0QHVfZ5U2lG0HjD6ouMobW2-KWnA_WsBfq6onKDzYx1-fH8qQB=s800-c-k-c0x00ffffff-no-rj"],
 ["PenguinDude", "ThatPenguinDude", "https://www.youtube.com/@ThatPenguinDude", "https://ytlarge.com/_next/image?url=https%3A%2F%2Fyt3.googleusercontent.com%2Fg7jLvhNyUL08t3aBA1T347dt6sy01BhZvBGVaWRAj2NnihY0PuPCvZqbZFAMBkZpX0wEFHUPDmo%3Ds900-c-k-c0x00ffffff-no-rj&w=256&q=75"],
 ["superSpookX", "Xsuperspook-v2n", "https://www.youtube.com/@Xsuperspook-v2n", "https://ytlarge.com/_next/image?url=https%3A%2F%2Fyt3.googleusercontent.com%2FUUfNtYiWU3ZSSRNmfIj0FhVyrAYkbQ-uvF7cdpa4PTtEM_RRMYMpLj7bYcd4Xls0rWTK0kst%3Ds900-c-k-c0x00ffffff-no-rj&w=256&q=75"],
 ["Boss of blooket", "Bossofblooket.youtube", "https://www.youtube.com/@Bossofblooket.youtube", "https://ytlarge.com/_next/image?url=https%3A%2F%2Fyt3.googleusercontent.com%2F58SORscO8Akp0RTS6ZCXEWZxtBlZC_Uq_D-EgBAWXwajryKmbX7RZ-dXePgLEUDGz3GT4yqMhg%3Ds900-c-k-c0x00ffffff-no-rj&w=256&q=75"],
@@ -743,8 +742,8 @@ async function fetchAll(){const init=lastFetch===null&&!creators.length;setLive(
 document.addEventListener('DOMContentLoaded',()=>{
   loadTheme();
   const T=$('titleBtn');T.setAttribute('aria-label','BlookTools');T.innerHTML=[...'BlookTools'].map((ch,i)=>`<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
-  bindBtn(T,openSidebar);$('menuBtn').onclick=openSidebar;$('sbClose').onclick=closeSidebar;$('ov').onclick=closeSidebar;
-  $('homeBtn').onclick=()=>{closeSidebar();window.scrollTo({top:0,behavior:'smooth'})};
+  bindBtn(T,openSidebar);$('sbClose').onclick=closeSidebar;$('ov').onclick=closeSidebar;
+  $('homeBtn').onclick=()=>{window.location.href='/#h'};
   document.querySelectorAll('.sw[data-theme]').forEach(e=>bindBtn(e,()=>{const t=e.dataset.theme;applyTheme(t);toast(THEME_MSG[t])}));
   bindBtn($('swSeason'),()=>$('seasonSub').classList.toggle('show'));
   $('cTop').oninput=e=>{custom.top=e.target.value;customChanged()};$('cBot').oninput=e=>{custom.bottom=e.target.value;customChanged()};$('cAcc').oninput=e=>{custom.accent=e.target.value;customChanged()};
