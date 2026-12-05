@@ -1338,8 +1338,13 @@ function stopSnow() {
 }
 
 function loadTheme() {
-    let theme = 'normal';
-    try { theme = localStorage.getItem(THEME_KEY) || 'normal'; } catch (e) {}
+    // Winter is the December default. Migrate the old Normal default to Winter,
+    // while keeping other saved theme choices (Dark, Custom, etc.) unchanged.
+    let theme = 'winter';
+    try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        theme = (!savedTheme || savedTheme === 'normal') ? 'winter' : savedTheme;
+    } catch (e) {}
     syncCustomThemeControls();
     applyTheme(theme);
 }
