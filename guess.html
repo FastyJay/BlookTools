@@ -1920,7 +1920,7 @@ document.getElementById('guessSeasonToggle').addEventListener('click',()=>docume
 ['guessCustomTop','guessCustomBottom','guessCustomAccent'].forEach(id=>document.getElementById(id).addEventListener('input',guessCustomChanged));document.getElementById('guessCustomEffect').addEventListener('change',guessCustomChanged);
 document.getElementById('guessCustomRandom').addEventListener('click',()=>{guessCustomTheme={...guessCustomTheme,top:guessRandomHex(),bottom:guessRandomHex(),accent:guessRandomHex()};guessSyncCustomControls();guessCustomChanged()});document.getElementById('guessCustomReset').addEventListener('click',()=>{guessCustomTheme={...GUESS_DEFAULT_CUSTOM};guessSyncCustomControls();guessCustomChanged()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')guessCloseSidebar()});
-try{const savedTheme=localStorage.getItem(GUESS_THEME_KEY)||'normal';guessApplyTheme(savedTheme)}catch(e){guessApplyTheme('normal')}
+try{const savedTheme=localStorage.getItem(GUESS_THEME_KEY);guessApplyTheme((!savedTheme||savedTheme==='normal')?'winter':savedTheme)}catch(e){guessApplyTheme('winter')}
 
 // ── Higher or Lower ───────────────────────────────────────────────────────────
 let hlPair = [], hlLocked = false;
