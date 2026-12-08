@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>BlookTools | Custom Leaderboard</title>
-<link rel="icon" type="image/png" href="https://blooket.mathuniverse.online/blooktools.png">
+<link rel="icon" type="image/png" href="https://blooktools.com/blooktools.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +61,34 @@
     --compare-bar-win: #4ade80;
     --compare-bar-lose: #cbd5e1;
 }
+.theme-preset-wrap { gap: 8px; }
+.theme-preset {
+    border: 3px solid #333;
+    border-radius: 11px;
+    padding: 8px 11px;
+    background: #f1f5f9;
+    color: #222;
+    font: 900 12px 'Nunito', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #333;
+    transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.theme-preset:hover { transform: translateY(2px); box-shadow: 0 1px 0 #333; }
+.theme-preset.active { outline: 3px solid #7c3aed; outline-offset: 2px; }
+[data-theme="dark"] {
+    --bg-main: linear-gradient(165deg,#14161f,#1e2130);
+    --surface:#252a38; --surface-alt:#303747; --track-bg:#394150;
+    --ink:#f8fafc; --ink-soft:#cbd5e1; --label-soft:#cbd5e1;
+    --border:#0b0d14; --shadow:#0b0d14; --hr-color:#475569;
+    --skeleton-base:#303747; --skeleton-shine:rgba(255,255,255,.12);
+    --toast-bg:#eef2f6; --toast-text:#16212c;
+}
+[data-theme="winter"] { --bg-main:linear-gradient(165deg,#0b192c,#2b5f8f); }
+[data-theme="spring"] { --bg-main:linear-gradient(165deg,#1f7a55,#52b788); }
+[data-theme="autumn"] { --bg-main:linear-gradient(165deg,#43281c,#b5651d); }
+[data-theme="independence"] { --bg-main:linear-gradient(165deg,#0a1a3f,#b22234); }
+[data-theme="custom"] { --bg-main:var(--bt-custom-bg,#0bc2cf); }
+
 
 * {
     margin: 0;
@@ -2563,7 +2591,7 @@ header > h1#siteTitleTrigger > span {
     <div class="sidebar-header">
         <h3>BlookTools</h3>
     </div>
-    <a href="https://blooket.mathuniverse.online" class="sidebar-home-btn"><span class="sb-icon"><i class="fa-solid fa-house"></i></span> Home</a>
+    <a href="https://blooktools.com" class="sidebar-home-btn"><span class="sb-icon"><i class="fa-solid fa-house"></i></span> Home</a>
     <div class="sidebar-links">
         <a href="leaderboard" data-page="leaderboard"><span class="sb-icon"><i class="fa-solid fa-trophy"></i></span> Leaderboard</a>
         <a href="guess" data-page="guess"><span class="sb-icon"><i class="fa-solid fa-question"></i></span> Guess the Blooktuber</a>
@@ -2706,7 +2734,17 @@ header > h1#siteTitleTrigger > span {
                     <input type="text" id="customSiteSubtitleInput" placeholder="e.g. Custom Leaderboard! ⚙️" oninput="updateCustomSubtitle(this.value)">
                 </div>
                 <div class="custom-field-group">
-                    <label>Theme Background</label>
+                    <label>Site Theme</label>
+                    <div class="theme-swatches-wrap theme-preset-wrap">
+                        <button type="button" class="theme-preset active" data-preset="winter" onclick="applyThemePreset('winter')" title="Winter theme">❄️ Winter</button>
+                        <button type="button" class="theme-preset" data-preset="normal" onclick="applyThemePreset('normal')" title="Normal theme">☀️ Normal</button>
+                        <button type="button" class="theme-preset" data-preset="dark" onclick="applyThemePreset('dark')" title="Dark theme">🌙 Dark</button>
+                        <button type="button" class="theme-preset" data-preset="spring" onclick="applyThemePreset('spring')" title="Spring theme">🌸 Spring</button>
+                        <button type="button" class="theme-preset" data-preset="autumn" onclick="applyThemePreset('autumn')" title="Autumn theme">🍂 Autumn</button>
+                        <button type="button" class="theme-preset" data-preset="independence" onclick="applyThemePreset('independence')" title="Independence theme">🎆 Independence</button>
+                        <button type="button" class="theme-preset" data-preset="custom" onclick="applyThemePreset('custom')" title="Use custom color">🎨 Custom</button>
+                    </div>
+                    <label style="margin-top:12px;">Custom Background Color</label>
                     <div class="theme-swatches-wrap">
                         <div class="theme-swatch" style="background:#0bc2cf;" onclick="applyThemeColor('#0bc2cf')" title="Cyan Classic"></div>
                         <div class="theme-swatch" style="background:#7c3aed;" onclick="applyThemeColor('#7c3aed')" title="Royal Purple"></div>
@@ -3092,9 +3130,11 @@ function loadCustomSettings() {
     }
 
     const savedTheme = localStorage.getItem('bt_custom_theme');
+    const savedPreset = localStorage.getItem('bt_custom_theme_mode');
     if (savedTheme) {
         applyThemeColor(savedTheme, false);
     }
+    applyThemePreset(savedPreset || (savedTheme ? 'custom' : 'winter'), false);
 
     const savedPodium = localStorage.getItem('bt_show_podium');
     if (savedPodium !== null) {
@@ -3132,13 +3172,47 @@ function updateCustomSubtitle(val) {
     localStorage.setItem('bt_custom_subtitle', sub);
 }
 
-function applyThemeColor(color, save = true) {
-    document.documentElement.style.setProperty('--bg-main', color);
+const CUSTOM_THEME_PRESETS = {
+    normal: { bg: '#0bc2cf' },
+    dark: { bg: 'linear-gradient(165deg,#14161f,#1e2130)' },
+    winter: { bg: 'linear-gradient(165deg,#0b192c,#2b5f8f)' },
+    spring: { bg: 'linear-gradient(165deg,#1f7a55,#52b788)' },
+    autumn: { bg: 'linear-gradient(165deg,#43281c,#b5651d)' },
+    independence: { bg: 'linear-gradient(165deg,#0a1a3f,#b22234)' }
+};
+
+function applyThemePreset(theme, save = true) {
+    if (!['normal','dark','winter','spring','autumn','independence','custom'].includes(theme)) theme = 'winter';
+    document.documentElement.setAttribute('data-theme', theme);
     const page = document.getElementById('customPage');
-    if (page) page.style.backgroundColor = color;
+    if (page) {
+        if (theme === 'custom') {
+            const color = localStorage.getItem('bt_custom_theme') || '#0bc2cf';
+            page.style.background = color;
+        } else {
+            page.style.background = CUSTOM_THEME_PRESETS[theme].bg;
+        }
+    }
+    document.querySelectorAll('.theme-preset[data-preset]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === theme);
+    });
+    if (save) localStorage.setItem('bt_custom_theme_mode', theme);
+}
+
+function applyThemeColor(color, save = true) {
+    document.documentElement.setAttribute('data-theme', 'custom');
+    document.documentElement.style.setProperty('--bt-custom-bg', color);
+    const page = document.getElementById('customPage');
+    if (page) page.style.background = color;
     const inp = document.getElementById('customThemeColorInput');
     if (inp) inp.value = color;
-    if (save) localStorage.setItem('bt_custom_theme', color);
+    document.querySelectorAll('.theme-preset[data-preset]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === 'custom');
+    });
+    if (save) {
+        localStorage.setItem('bt_custom_theme', color);
+        localStorage.setItem('bt_custom_theme_mode', 'custom');
+    }
 }
 
 function togglePodiumVisibility(show) {
@@ -3806,7 +3880,7 @@ function resetMyRemix() {
         customBadges = {};
         updateCustomTitle('BlookTools');
         updateCustomSubtitle('Custom Leaderboard! ⚙️');
-        applyThemeColor('#0bc2cf');
+        applyThemePreset('winter');
         togglePodiumVisibility(true);
         setSort('subs');
         refreshAfterAdminChange();

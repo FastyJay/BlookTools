@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guess the Blooktuber</title>
-<link rel="icon" type="image/png" href="https://btools.qwizard.app/blooktools.png">
+<link rel="icon" type="image/png" href="https://blooktools.com/blooktools.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Titan+One&display=swap">
@@ -654,7 +654,7 @@ input[type=text]::placeholder{color:#8a7a99}
 <div id="sidebarOverlay" class="guess-overlay"></div>
 <nav id="siteSidebar" class="guess-sidebar" aria-label="Site navigation">
   <div class="guess-sidebar-head"><h3>BlookTools</h3><button id="sidebarClose" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
-  <a class="guess-home" href="https://btools.qwizard.app/"><i class="fa-solid fa-house"></i> Home</a>
+  <a class="guess-home" href="https://blooktools.com/"><i class="fa-solid fa-house"></i> Home</a>
   <div class="guess-sidebar-links">
     <a href="leaderboard"><i class="fa-solid fa-trophy"></i> Leaderboard</a>
     <a href="guess" class="active"><i class="fa-solid fa-question"></i> Guess the Blooktuber</a>
@@ -688,7 +688,7 @@ input[type=text]::placeholder{color:#8a7a99}
 </nav>
 
 <canvas id="confetti-canvas"></canvas>
-<div id="loading-overlay" aria-label="Loading BlookTools data" role="status"><span class="logo-spinner"><img src="https://btools.qwizard.app/blooktools.png" alt="Loading"></span></div>
+<div id="loading-overlay" aria-label="Loading BlookTools data" role="status"><span class="logo-spinner"><img src="https://blooktools.com/blooktools.png" alt="Loading"></span></div>
 
 <img class="blook" src="https://ac.blooket.com/marketassets/blooks/chick.svg"   alt="" aria-hidden="true" style="left:5%;  width:80px;  animation-duration:16s; animation-delay:-2s;">
 <img class="blook" src="https://ac.blooket.com/marketassets/blooks/dragon.svg"  alt="" aria-hidden="true" style="left:75%; width:100px; animation-duration:20s; animation-delay:-8s;">
@@ -706,7 +706,7 @@ input[type=text]::placeholder{color:#8a7a99}
   <p class="subtitle">Guess the Blooktuber! 🎮</p>
 
   <div class="live-status" id="live-status" aria-live="polite">
-    <span class="logo-spinner small" id="live-loading-logo"><img src="https://btools.qwizard.app/blooktools.png" alt="Loading"></span>
+    <span class="logo-spinner small" id="live-loading-logo"><img src="https://blooktools.com/blooktools.png" alt="Loading"></span>
     <span class="live-dot loading" id="live-dot" style="display:none"></span>
     <span id="live-text"></span>
   </div>
@@ -724,7 +724,7 @@ input[type=text]::placeholder{color:#8a7a99}
   <div class="card">
     <!-- Loading -->
     <div id="loading-view" class="loading-card" aria-label="Loading Blooktuber data">
-      <span class="logo-spinner large"><img src="https://btools.qwizard.app/blooktools.png" alt="Loading"></span>
+      <span class="logo-spinner large"><img src="https://blooktools.com/blooktools.png" alt="Loading"></span>
     </div>
 
     <!-- Welcome -->
@@ -1268,7 +1268,7 @@ async function loadLiveData() {
 
 // ── Mode popup ────────────────────────────────────────────────────────────────
 function openModePopup() {
-  sfx('https://btools.qwizard.app/select.ogg');
+  sfx('https://blooktools.com/select.ogg');
   document.getElementById('popup-menu-view').style.display = 'block';
   const scoreView = document.getElementById('popup-scoreboard-view');
   if (scoreView) scoreView.style.display = 'none';
@@ -1285,7 +1285,7 @@ function backToModeSelect() {
 
 function clickMode(mode) {
   if (!['classic','trivia','timer','wordle','higher'].includes(mode)) return;
-  sfx('https://btools.qwizard.app/compare.ogg');
+  sfx('https://blooktools.com/compare.ogg');
   selectMode(mode);
 }
 
@@ -1408,7 +1408,7 @@ function checkGuess() {
     updateStreak(true);
     showCorrectPopup(pts);
   } else {
-    sfx('https://btools.qwizard.app/wrong2.MP3');
+    sfx('https://blooktools.com/wrong2.MP3');
     if (revealedCount < shuffledClues.length) {
       revealedCount++;
       renderClues();
@@ -1490,7 +1490,7 @@ function checkTriviaAnswer(btn, selected, correct) {
     const t1 = roundToken;
     setTimeout(() => { if (t1 === roundToken) showCorrectPopup(20); }, 400);
   } else {
-    sfx('https://btools.qwizard.app/wrong2.MP3');
+    sfx('https://blooktools.com/wrong2.MP3');
     updateStreak(false);
     const t2 = roundToken;
     setTimeout(() => {
@@ -1739,7 +1739,7 @@ function submitWordleGuess() {
     setTimeout(() => { if (t3 === roundToken) showCorrectPopup(pts, true); }, 900);
   } else if (wordleAttempt >= WORDLE_MAX) {
     wordleLocked = true;
-    sfx('https://btools.qwizard.app/wrong2.MP3');
+    sfx('https://blooktools.com/wrong2.MP3');
     fb.textContent = `Out of guesses! It was ${current.name}.`;
     fb.className = 'feedback wrong';
     updateStreak(false);
@@ -1971,7 +1971,7 @@ function hlPick(i) {
     fb.textContent = `Correct! ${hlPair[win].name} has more subscribers.`; fb.className = 'feedback correct';
     $('hl-next').textContent = 'Next pair ▶';
   } else {
-    sfx('https://btools.qwizard.app/wrong2.MP3');
+    sfx('https://blooktools.com/wrong2.MP3');
     updateStreak(false);
     fb.textContent = `Not quite. ${hlPair[win].name} has more subscribers.`; fb.className = 'feedback wrong';
     $('hl-next').textContent = 'Play again ▶';
