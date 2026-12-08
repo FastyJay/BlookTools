@@ -1075,7 +1075,7 @@ function doRestoreStreak() {
   flameEl.classList.add('pop');
 
   document.getElementById('restore-overlay').classList.remove('show');
-  sfx('https://mathuniverse.online/correctanswer.MP3');
+  sfx('https://blooktools.com/correctanswer.MP3');
 
   const fb = document.getElementById('feedback');
   if (fb) {
@@ -1399,7 +1399,7 @@ function checkGuess() {
 
   const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   if (norm(input) === norm(current.name)) {
-    sfx('https://mathuniverse.online/correctanswer.MP3');
+    sfx('https://blooktools.com/correctanswer.MP3');
     stopTimer();
     let pts = Math.max(10, 40 - (revealedCount-1)*10);
     if (currentGameMode === 'timer') pts += getTimerBonus();
@@ -1483,7 +1483,7 @@ function checkTriviaAnswer(btn, selected, correct) {
     else if (b === btn && selected !== correct) b.classList.add('wrong-flash');
   });
   if (selected === correct) {
-    sfx('https://mathuniverse.online/correctanswer.MP3');
+    sfx('https://blooktools.com/correctanswer.MP3');
     score += 20;
     document.getElementById('score').textContent = score;
     updateStreak(true);
@@ -1724,7 +1724,7 @@ function submitWordleGuess() {
 
   if (won) {
     wordleLocked = true;
-    sfx('https://mathuniverse.online/correctanswer.MP3');
+    sfx('https://blooktools.com/correctanswer.MP3');
     const lastRow = document.getElementById(`wordle-row-${wordleAttempt - 1}`);
     if (lastRow) {
       [...lastRow.children].forEach((tile, i) => {
@@ -1966,7 +1966,7 @@ function hlPick(i) {
     hlCountUp(el.querySelector('.hl-subs'), hlPair[j].subs);
   });
   if (i === win) {
-    sfx('https://mathuniverse.online/correctanswer.MP3');
+    sfx('https://blooktools.com/correctanswer.MP3');
     score += 15; $('score').textContent = score; updateStreak(true);
     fb.textContent = `Correct! ${hlPair[win].name} has more subscribers.`; fb.className = 'feedback correct';
     $('hl-next').textContent = 'Next pair ▶';

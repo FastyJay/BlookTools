@@ -524,7 +524,7 @@ const favorites=new Set((()=>{try{const a=JSON.parse(localStorage.getItem(FAVKEY
 const prev={},lastW={},cmp=new Set();
 const saveFavs=()=>{try{localStorage.setItem(FAVKEY,JSON.stringify([...favorites]))}catch(e){}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sndBad=new Audio("https://mathuniverse.online/wrong.MP3"),sndGood=new Audio("https://mathuniverse.online/correctanswer.MP3");
+const sndBad=new Audio("https://mathuniverse.online/wrong.MP3"),sndGood=new Audio("https://blooktools.com/correctanswer.MP3");
 const sndSelect=new Audio("https://blooktools.com//select.ogg"),sndCompare=new Audio("https://blooktools.com//compare.ogg");
 const play=a=>{if(!muted){a.currentTime=0;a.play().catch(()=>{})}};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
