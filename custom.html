@@ -1982,12 +1982,13 @@ body {
     padding-bottom: 80px;
     background: transparent;
 }
+/* Match the working leaderboard: no isolated stacking context on body. */
 body::before { display: none; }
 .background {
     position: fixed;
     inset: 0;
     z-index: -2;
-    background: linear-gradient(165deg, var(--bg-main), var(--bg-bottom));
+    background: linear-gradient(165deg, var(--bg-top, #0bc2cf), var(--bg-bottom, #349aef));
     pointer-events: none;
 }
 .bgBlooks {
@@ -2577,11 +2578,58 @@ header > h1#siteTitleTrigger > span {
 .fastyjay .row-favorite-star.active, .inactive .row-favorite-star.active, .terminated .row-favorite-star.active { color: #b45309; }
 
 @keyframes starPop{0%{transform:scale(1)}40%{transform:scale(1.7) rotate(20deg)}100%{transform:scale(1)}}
+
+/* Theme controls in the custom leaderboard sidebar */
+.themes {
+    flex-shrink:0; padding:20px; border-top:2px solid rgba(255,255,255,.15);
+    margin-top:0; background:rgba(0,0,0,.1); color:#fff;
+}
+.themes h4 {
+    font-family:'Titan One',cursive; font-weight:400; font-size:1rem;
+    letter-spacing:1px; opacity:.9; margin:0 0 12px; text-align:center;
+}
+.to { display:flex; gap:10px; flex-wrap:wrap; }
+.sw {
+    flex:1 1 42%; min-width:0; padding:12px 5px; border-radius:14px;
+    border:3px solid rgba(0,0,0,.3); cursor:pointer; text-align:center;
+    font-family:'Nunito',sans-serif; font-weight:900; font-size:12px;
+    color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.2); transition:.2s;
+}
+.sw:hover { transform:translateY(-3px); box-shadow:0 7px 0 rgba(0,0,0,.2); }
+.sw:active { transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.2); }
+.sw.active { outline:3px solid #ffd700; outline-offset:3px; border-color:rgba(255,255,255,.5); }
+.sw.normal { background:linear-gradient(135deg,#0ce6f5,#0bc2cf); }
+.sw.dark { background:linear-gradient(135deg,#3a3d4d,#23263a); }
+.sw.seasonal { background:linear-gradient(135deg,#f72585,#b5179e); }
+.sw.custom { background:linear-gradient(135deg,#9a49aa,#7a039d); }
+.sw.wide { flex-basis:100%; }
+.sw.winter { background:linear-gradient(135deg,#0b192c,#3b82b8); }
+.sw.spring { background:linear-gradient(135deg,#1f7a55,#d9619a); }
+.sw.autumn { background:linear-gradient(135deg,#43281c,#c4571a); }
+.sw.independence { background:linear-gradient(135deg,#0a1a3f,#b22234); }
+.sub { display:none; flex-direction:column; gap:8px; margin-top:0; padding:10px 0 4px 10px; border-left:3px solid rgba(255,255,255,.3); width:100%; }
+.sub.show { display:flex; }
+.sub .sw { flex:initial; width:100%; }
+.cl { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:7px 0; color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; }
+.cl input[type=color] { width:42px; height:30px; border:2px solid rgba(255,255,255,.3); border-radius:8px; padding:2px; background:rgba(0,0,0,.15); cursor:pointer; }
+.cl select { min-width:105px; max-width:125px; border:2px solid rgba(255,255,255,.25); border-radius:8px; padding:6px; color:#fff; background:#75328d; font:inherit; }
+.cl select option { color:#111; }
+.cpb { display:flex; gap:8px; margin-top:10px; }
+.cpb .mbtn { flex:1; border-radius:12px; font-family:'Nunito',sans-serif; font-weight:900; }
+#siteFx { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1; }
+#siteFx canvas { position:absolute; inset:0; width:100%; height:100%; }
+.site-fxp { position:absolute; top:-8vh; left:var(--x); width:var(--s); height:var(--s); font-size:var(--s); line-height:1; animation:siteFxFall var(--d) linear forwards; will-change:transform; }
+.site-fxp.snow { background:#fff; border-radius:50%; box-shadow:0 0 6px rgba(255,255,255,.8); font-size:0; }
+.site-fxp img { width:100%; display:block; opacity:.35; }
+@keyframes siteFxFall { 0%{transform:translate3d(0,0,0) rotate(0);opacity:0} 8%{opacity:1} 100%{transform:translate3d(var(--dx),112vh,0) rotate(var(--r));opacity:.9} }
+@media(max-width:768px) { .themes { padding-bottom:28px; } }
+
 </style>
 </head>
 <body>
 <div class="background" aria-hidden="true"></div>
 <div class="bgBlooks" aria-hidden="true"></div>
+<div id="siteFx" aria-hidden="true"><canvas id="siteFxCanvas"></canvas></div>
 
 <!-- Sidebar Overlay Backdrop -->
 <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
@@ -2596,9 +2644,36 @@ header > h1#siteTitleTrigger > span {
         <a href="leaderboard" data-page="leaderboard"><span class="sb-icon"><i class="fa-solid fa-trophy"></i></span> Leaderboard</a>
         <a href="guess" data-page="guess"><span class="sb-icon"><i class="fa-solid fa-question"></i></span> Guess the Blooktuber</a>
         <a href="custom" data-page="custom" class="active" onclick="closeSidebar(); return false;"><span class="sb-icon"><i class="fa-solid fa-gear"></i></span> Custom</a>
+        <a href="https://b.blooktools.com" target="_blank" rel="noopener"><span class="sb-icon"><i class="fa-brands fa-safari"></i></span> Blookbase</a>
         <div class="sidebar-divider"></div>
         <a href="https://forms.gle/UdtzPTVHsx26kqJS9" target="_blank" rel="noopener"><span class="sb-icon"><i class="fa-solid fa-circle-info"></i></span> Suggestions</a>
         <a href="https://discord.gg/DkfmANQBzw" target="_blank" rel="noopener"><span class="sb-icon"><i class="fa-brands fa-discord"></i></span> Discord</a>
+    </div>
+    <div class="themes">
+        <h4>THEME</h4>
+        <div class="to">
+            <div class="sw normal" data-site-theme="normal" role="button" tabindex="0">☀️ Normal</div>
+            <div class="sw dark" data-site-theme="dark" role="button" tabindex="0">🌙 Dark</div>
+            <div class="sw seasonal wide" id="siteSeasonToggle" role="button" tabindex="0">🍂 Seasonal ▾</div>
+            <div class="sub" id="siteSeasonPanel">
+                <div class="sw winter" data-site-theme="winter" role="button" tabindex="0">❄️ Winter</div>
+                <div class="sw spring" data-site-theme="spring" role="button" tabindex="0">🌸 Spring</div>
+                <div class="sw autumn" data-site-theme="autumn" role="button" tabindex="0">🍂 Autumn</div>
+                <div class="sw independence" data-site-theme="independence" role="button" tabindex="0">🎆 Independence</div>
+            </div>
+            <div class="sw custom wide" data-site-theme="custom" role="button" tabindex="0">🎨 Custom</div>
+            <div class="sub" id="siteCustomPanel">
+                <label class="cl">Background top<input type="color" id="siteThemeTop" value="#0bc2cf"></label>
+                <label class="cl">Background bottom<input type="color" id="siteThemeBottom" value="#349aef"></label>
+                <label class="cl">Card color<input type="color" id="siteThemeAccent" value="#9a49aa"></label>
+                <label class="cl">Effect<select id="siteThemeEffect">
+                    <option value="none">None</option><option value="snow">❄️ Snow</option>
+                    <option value="petals">🌸 Petals</option><option value="leaves">🍂 Leaves</option>
+                    <option value="fireworks">🎆 Fireworks</option><option value="blooks">🐥 Blooks</option>
+                </select></label>
+                <div class="cpb"><button class="mbtn" id="siteThemeRandom" type="button">🎲 Random</button><button class="mbtn" id="siteThemeReset" type="button">Reset</button></div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -3165,6 +3240,145 @@ function updateCustomSubtitle(val) {
     const subEl = document.getElementById('siteSubtitleDisplay');
     if (subEl) subEl.textContent = sub;
     localStorage.setItem('bt_custom_subtitle', sub);
+}
+
+
+/* ───────── Sidebar themes + seasonal effects (same behavior as live leaderboard) ───────── */
+const SITE_THEME_KEY = 'blooktools_theme';
+const SITE_CUSTOM_KEY = 'blooktools_custom_theme';
+const SITE_THEME_DEFAULTS = {top:'#0bc2cf',bottom:'#349aef',accent:'#9a49aa',fx:'none'};
+const SITE_THEME_SEASONS = ['winter','spring','autumn','independence'];
+const SITE_THEME_FX = {normal:'none',dark:'none',winter:'snow',spring:'petals',autumn:'leaves',independence:'fireworks'};
+const SITE_THEME_COLORS = {
+    normal:{top:'#0bc2cf',bottom:'#349aef',accent:'#9a49aa'},
+    dark:{top:'#14161f',bottom:'#1e2130',accent:'#7c3aed'},
+    winter:{top:'#0b192c',bottom:'#2b5f8f',accent:'#3b82b8'},
+    spring:{top:'#1f7a55',bottom:'#52b788',accent:'#d9619a'},
+    autumn:{top:'#43281c',bottom:'#b5651d',accent:'#c4571a'},
+    independence:{top:'#0a1a3f',bottom:'#b22234',accent:'#1f3d91'}
+};
+let siteTheme = 'winter';
+let siteCustomTheme = (() => {
+    try { return {...SITE_THEME_DEFAULTS,...JSON.parse(localStorage.getItem(SITE_CUSTOM_KEY)||'{}')}; }
+    catch(e) { return {...SITE_THEME_DEFAULTS}; }
+})();
+const siteReduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const siteFxState = {kind:'none',timer:null};
+const SITE_BLOOKS = ['chick','dragon','cow','blueastronaut','springdragon','partypig'].map(n=>`https://ac.blooket.com/marketassets/blooks/${n}.svg`);
+const siteFxEl = id => document.getElementById(id);
+function siteSaveCustomTheme(){try{localStorage.setItem(SITE_CUSTOM_KEY,JSON.stringify(siteCustomTheme));}catch(e){}}
+function siteSyncCustomTheme(){
+    siteFxEl('siteThemeTop').value=siteCustomTheme.top;
+    siteFxEl('siteThemeBottom').value=siteCustomTheme.bottom;
+    siteFxEl('siteThemeAccent').value=siteCustomTheme.accent;
+    siteFxEl('siteThemeEffect').value=siteCustomTheme.fx;
+}
+function siteApplyCustomVars(c){
+    const root=document.documentElement.style;
+    root.setProperty('--bt-theme-top',c.top);
+    root.setProperty('--bt-theme-bottom',c.bottom);
+    root.setProperty('--bt-theme-accent',c.accent);
+    const darken=(hex,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
+    root.setProperty('--bt-theme-accent-dark',darken(c.accent,.72));
+    root.setProperty('--bt-theme-up',darken(c.accent,.78));
+}
+function siteClearCustomVars(){
+    ['--bt-theme-top','--bt-theme-bottom','--bt-theme-accent','--bt-theme-accent-dark','--bt-theme-up'].forEach(k=>document.documentElement.style.removeProperty(k));
+}
+function siteSpawnFx(kind,seed){
+    const el=document.createElement('div'),rnd=Math.random;
+    const size=kind==='snow'?3+rnd()*5:kind==='blooks'?50+rnd()*50:18+rnd()*16;
+    const duration=kind==='blooks'?14+rnd()*8:5+rnd()*5;
+    el.className='site-fxp '+kind;
+    el.style.cssText=`--x:${rnd()*100}vw;--s:${size}px;--d:${duration}s;--dx:${(rnd()-.5)*160}px;--r:${kind==='snow'?0:(rnd()-.5)*720}deg`;
+    if(seed)el.style.animationDelay='-'+(rnd()*duration)+'s';
+    const pick=a=>a[Math.floor(rnd()*a.length)];
+    if(kind==='petals')el.textContent=pick(['🌸','🌸','🌼']);
+    else if(kind==='leaves')el.textContent=pick(['🍂','🍁','🍃']);
+    else if(kind==='blooks')el.innerHTML=`<img src="${pick(SITE_BLOOKS)}" alt="">`;
+    siteFxEl('siteFx').appendChild(el);
+    el.addEventListener('animationend',()=>el.remove());
+}
+const siteFireworks=(()=>{
+    const canvas=siteFxEl('siteFxCanvas'),ctx=canvas.getContext('2d');
+    let w=0,h=0,on=false,raf,rockets=[],sparks=[],last=0,gap=800;
+    const colors=['#ff4d4d','#fff','#5c8bff','#ffd700'];
+    const rand=(a,b)=>Math.random()*(b-a)+a;
+    const resize=()=>{w=canvas.width=innerWidth;h=canvas.height=innerHeight;};
+    resize();window.addEventListener('resize',resize);
+    function boom(x,y,color){for(let i=0,n=rand(50,80);i<n;i++){const a=rand(0,Math.PI*2),v=rand(1.5,7);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,color,life:1,decay:rand(.015,.025),size:rand(1.8,3.2)});}}
+    function loop(t){
+        if(!on)return;
+        ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='source-over';
+        if(t-last>gap){rockets.push({x:rand(w*.12,w*.88),y:h+10,targetY:rand(h*.14,h*.42),vx:rand(-.5,.5),vy:rand(-10.5,-8.5),color:colors[Math.floor(rand(0,colors.length))],trail:[]});last=t;gap=rand(600,1300);}
+        rockets=rockets.filter(r=>{
+            r.trail.push([r.x,r.y]);if(r.trail.length>6)r.trail.shift();
+            r.vy+=.09;r.x+=r.vx;r.y+=r.vy;ctx.strokeStyle=r.color;ctx.lineWidth=2.5;ctx.lineCap='round';ctx.beginPath();
+            r.trail.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.lineTo(r.x,r.y);ctx.stroke();
+            if(r.vy>=-.6||r.y<=r.targetY){boom(r.x,r.y,r.color);return false;}return true;
+        });
+        sparks=sparks.filter(p=>{
+            p.vy+=.05;p.vx*=.97;p.vy*=.97;p.x+=p.vx;p.y+=p.vy;p.life-=p.decay;if(p.life<=0)return false;
+            ctx.globalAlpha=p.life;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;return true;
+        });
+        raf=requestAnimationFrame(loop);
+    }
+    return {start(){if(on)return;on=true;rockets=[];sparks=[];last=0;raf=requestAnimationFrame(loop);},
+        stop(){on=false;cancelAnimationFrame(raf);ctx.clearRect(0,0,w,h);rockets=[];sparks=[];}};
+})();
+function siteSetFx(kind){
+    if(siteFxState.kind===kind)return;
+    siteFxState.kind=kind;clearInterval(siteFxState.timer);siteFxState.timer=null;
+    siteFireworks.stop();document.querySelectorAll('.site-fxp').forEach(el=>el.remove());
+    if(siteReduceMotion||kind==='none')return;
+    if(kind==='fireworks'){siteFireworks.start();return;}
+    const gaps={snow:140,petals:380,leaves:340,blooks:2600},seeds={snow:25,petals:10,leaves:10,blooks:4};
+    if(!gaps[kind])return;
+    for(let i=0;i<seeds[kind];i++)siteSpawnFx(kind,true);
+    siteFxState.timer=setInterval(()=>{if(!document.hidden)siteSpawnFx(kind);},gaps[kind]);
+}
+function siteApplyTheme(theme,save=true){
+    if(theme!=='custom'&&!(theme in SITE_THEME_FX))theme='normal';
+    siteTheme=theme;document.documentElement.setAttribute('data-theme',theme);
+    if(theme==='custom')siteApplyCustomVars(siteCustomTheme);else siteClearCustomVars();
+    const palette=theme==='custom'?siteCustomTheme:SITE_THEME_COLORS[theme];
+    const customPageEl=document.getElementById('customPage');
+    if(customPageEl&&palette)customPageEl.style.background=`linear-gradient(165deg,${palette.top},${palette.bottom})`;
+    document.querySelectorAll('[data-site-theme]').forEach(el=>el.classList.toggle('active',el.dataset.siteTheme===theme));
+    siteFxEl('siteSeasonToggle').classList.toggle('active',SITE_THEME_SEASONS.includes(theme));
+    if(SITE_THEME_SEASONS.includes(theme))siteFxEl('siteSeasonPanel').classList.add('show');
+    if(theme==='custom'){siteFxEl('siteCustomPanel').classList.add('show');siteSyncCustomTheme();}
+    siteSetFx(theme==='custom'?siteCustomTheme.fx:SITE_THEME_FX[theme]);
+    if(save){try{localStorage.setItem(SITE_THEME_KEY,theme);}catch(e){}}
+}
+function siteThemeChanged(){
+    siteSaveCustomTheme();
+    if(siteTheme==='custom'){
+        siteApplyCustomVars(siteCustomTheme);
+        const page=document.getElementById('customPage');
+        if(page)page.style.background=`linear-gradient(165deg,${siteCustomTheme.top},${siteCustomTheme.bottom})`;
+        siteSetFx(siteCustomTheme.fx);
+    } else siteApplyTheme('custom');
+}
+function siteInitThemes(){
+    const bind=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}});};
+    document.querySelectorAll('[data-site-theme]').forEach(el=>bind(el,()=>siteApplyTheme(el.dataset.siteTheme)));
+    bind(siteFxEl('siteSeasonToggle'),()=>siteFxEl('siteSeasonPanel').classList.toggle('show'));
+    bind(siteFxEl('siteCustomPanel'),()=>{});
+    ['siteThemeTop','siteThemeBottom','siteThemeAccent'].forEach((id,i)=>{
+        siteFxEl(id).addEventListener('input',e=>{siteCustomTheme[['top','bottom','accent'][i]]=e.target.value;siteThemeChanged();});
+    });
+    siteFxEl('siteThemeEffect').addEventListener('change',e=>{siteCustomTheme.fx=e.target.value;siteThemeChanged();});
+    siteFxEl('siteThemeRandom').addEventListener('click',()=>{
+        const randColor=()=>`#${Math.floor(Math.random()*16777215).toString(16).padStart(6,'0')}`;
+        siteCustomTheme={top:randColor(),bottom:randColor(),accent:randColor(),fx:['none','snow','petals','leaves','fireworks','blooks'][Math.floor(Math.random()*6)]};
+        siteSyncCustomTheme();siteApplyTheme('custom');
+    });
+    siteFxEl('siteThemeReset').addEventListener('click',()=>{
+        siteCustomTheme={...SITE_THEME_DEFAULTS};siteSaveCustomTheme();siteSyncCustomTheme();siteApplyTheme('normal');
+    });
+    let saved='winter';try{saved=localStorage.getItem(SITE_THEME_KEY)||'winter';}catch(e){}
+    siteApplyTheme(saved,false);
 }
 
 const CUSTOM_THEME_PRESETS = {
@@ -4501,6 +4715,7 @@ function renderSiteTitleLetters() {
 }
 
 loadCustomSettings();
+siteInitThemes();
 renderSiteTitleLetters();
 fetchAllSubs();
 </script>
