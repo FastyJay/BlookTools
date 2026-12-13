@@ -781,7 +781,6 @@ body::before {
     font-family: 'Titan One', cursive;
     font-weight: 400;
     font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-    min-height: 2.5em;
     text-shadow: none;
     -webkit-text-stroke: 0;
 }
@@ -796,7 +795,8 @@ window.addEventListener('pageshow', () => {
 </script>
 
 <style id="coming-soon-full-width">
-/* Keep the card full-width, but restore the original compact vertical layout. */
+/* Make both Blookbase and Coming Soon full-width so there is no empty gap in the row. */
+.card-row > .card.card-full-width,
 .card-row > .card.card-coming-soon {
     grid-column: 1 / -1;
     display: flex;
@@ -805,10 +805,13 @@ window.addEventListener('pageshow', () => {
     gap: 0;
     min-height: 0;
 }
+.card-row > .card.card-full-width > h2,
+.card-row > .card.card-full-width > hr,
 .card-row > .card.card-coming-soon > h2,
 .card-row > .card.card-coming-soon > hr {
     flex: 0 0 auto;
 }
+.card-row > .card.card-full-width > .card-inner,
 .card-row > .card.card-coming-soon > .card-inner {
     display: flex;
     flex-direction: row;
@@ -831,6 +834,7 @@ window.addEventListener('pageshow', () => {
     flex: 0 0 auto;
 }
 @media (max-width: 700px) {
+    .card-row > .card.card-full-width > .card-inner,
     .card-row > .card.card-coming-soon > .card-inner {
         align-items: flex-start;
     }
@@ -874,6 +878,7 @@ window.addEventListener('pageshow', () => {
     <div class="sidebar-links">
         <a href="leaderboard" data-page="leaderboard"><span class="sb-icon"><i class="fa-solid fa-trophy"></i></span> Leaderboard</a>
         <a href="guess" data-page="guess"><span class="sb-icon"><i class="fa-solid fa-question"></i></span> Guess the Blooktuber</a>
+        <a href="tierlist" data-page="tierlist"><span class="sb-icon"><i class="fa-solid fa-layer-group"></i></span> Tier List Maker</a>
         <a href="custom" data-page="custom"><span class="sb-icon"><i class="fa-solid fa-gear"></i></span> Custom</a>
         <a href="https://b.blooktools.com" target="_blank" rel="noopener"><span class="sb-icon"><i class="fa-brands fa-safari"></i></span> Blookbase</a>
         <div class="sidebar-divider"></div>
@@ -952,7 +957,7 @@ window.addEventListener('pageshow', () => {
         </div>
 
         <div class="card">
-            <h2>Custom Leaderboard <span style="font-size: 0.6em; vertical-align: middle; background: rgba(12,194,207,0.8); color: #fff; padding: 3px 8px; border-radius: 8px;">BETA</span></h2>
+            <h2>Custom Leaderboard</h2>
             <hr>
             <div class="card-inner">
                 <div class="card-inner-icon">⚙️</div>
@@ -962,6 +967,16 @@ window.addEventListener('pageshow', () => {
         </div>
 
         <div class="card">
+            <h2>Tier List Maker <span style="font-size: 0.6em; vertical-align: middle; background: rgba(76,224,54,0.85); color: #fff; padding: 3px 8px; border-radius: 8px;">NEW</span></h2>
+            <hr>
+            <div class="card-inner">
+                <div class="card-inner-icon">🧮</div>
+                <p>Rank your favorite Blooktubers or upload custom images to build and export your own tier list!</p>
+            </div>
+            <a href="tierlist" class="btn btn-green">Start Ranking!</a>
+        </div>
+
+        <div class="card card-full-width">
             <h2>Blookbase</h2>
             <hr>
             <div class="card-inner">
@@ -1087,6 +1102,7 @@ function highlightActivePage() {
     if (path === '/' || /index\.html?$/.test(path)) current = 'home';
     else if (/leaderboard/.test(path)) current = 'leaderboard';
     else if (/guess/.test(path)) current = 'guess';
+    else if (/tierlist/.test(path)) current = 'tierlist';
     else if (/custom/.test(path)) current = 'custom';
 
     document.querySelectorAll('.sidebar-links a[data-page]').forEach(a => {

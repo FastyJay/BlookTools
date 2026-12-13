@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlookTools | Tier List Maker</title>
+<meta name="description" content="Create, customize, and export your own Blooktuber or custom Tier List on BlookTools!">
+<meta property="og:title" content="BlookTools — Tier List Maker">
+<meta property="og:image" content="https://blooktools.com//blooktools.png">
+<link rel="icon" type="image/png" href="https://blooktools.com//blooktools.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Titan+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--bg-top:#0bc2cf;--bg-bottom:#349aef;--accent:rgb(154,73,170);--accent-dark:rgb(122,3,157);--up-bg:#6d28d9;--track:rgba(0,0,0,.18);--toast-bg:#222;--toast-text:#fff}
+@property --bg-top{syntax:'<color>';inherits:true;initial-value:#0bc2cf}
+@property --bg-bottom{syntax:'<color>';inherits:true;initial-value:#349aef}
+@property --accent{syntax:'<color>';inherits:true;initial-value:#9a49aa}
+@property --accent-dark{syntax:'<color>';inherits:true;initial-value:#7a039d}
+@property --up-bg{syntax:'<color>';inherits:true;initial-value:#6d28d9}
+:root{transition:--bg-top .7s,--bg-bottom .7s,--accent .7s,--accent-dark .7s,--up-bg .7s}
+[data-theme=dark]{--bg-top:#14161f;--bg-bottom:#1e2130;--accent:#7c3aed;--accent-dark:#5b21b6;--up-bg:#4c1d95;--track:rgba(0,0,0,.35);--toast-bg:#eef2f6;--toast-text:#16212c}
+[data-theme=winter]{--bg-top:#0b192c;--bg-bottom:#2b5f8f;--accent:#3b82b8;--accent-dark:#1e5483;--up-bg:#2a5f8f;--track:rgba(0,0,0,.3)}
+[data-theme=spring]{--bg-top:#1f7a55;--bg-bottom:#52b788;--accent:#d9619a;--accent-dark:#a53a70;--up-bg:#b8457f}
+[data-theme=autumn]{--bg-top:#43281c;--bg-bottom:#b5651d;--accent:#c4571a;--accent-dark:#8f3d0f;--up-bg:#9a4515}
+[data-theme=independence]{--bg-top:#0a1a3f;--bg-bottom:#b22234;--accent:#1f3d91;--accent-dark:#142a66;--up-bg:#7a1a2e}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;font-weight:800;min-height:100vh;overflow-x:hidden;color:#fff;padding-bottom:80px}
+.background{position:fixed;inset:0;background:linear-gradient(165deg,var(--bg-top),var(--bg-bottom));z-index:-2}
+.bgBlooks{position:fixed;width:300%;height:300%;top:50%;left:50%;transform:translate(-50%,-50%) rotate(15deg);background:url('https://ac.blooket.com/dashboard/65a43218fd1cabe52bdf1cda34613e9e.png') repeat;background-size:1200px;opacity:.1;pointer-events:none;animation:bgs 40s linear infinite;z-index:-1}
+@keyframes bgs{to{background-position:1200px 1200px}}
+
+/* Effects layer */
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#fx canvas{position:absolute;inset:0}
+.fxp{position:absolute;top:-8vh;left:var(--x);width:var(--s);height:var(--s);font-size:var(--s);line-height:1;animation:fxfall var(--d) linear forwards;will-change:transform}
+.fxp.snow{background:#fff;border-radius:50%;box-shadow:0 0 6px rgba(255,255,255,.8);font-size:0}
+.fxp img{width:100%;display:block;opacity:.35}
+@keyframes fxfall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:1}100%{transform:translate3d(var(--dx),112vh,0) rotate(var(--r));opacity:.9}}
+
+/* Header */
+.title{font-family:'Titan One',cursive;font-weight:400;font-size:48px;color:#fff;text-shadow:3px 3px 0 rgba(0,0,0,.2);text-align:center;margin:28px 0 6px;cursor:pointer;user-select:none}
+.title span{display:inline-block;animation:dropIn .7s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i)*60ms);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.title span:hover{transform:translateY(-8px) rotate(-6deg) scale(1.15)}
+@keyframes dropIn{from{transform:translateY(-60px) scale(.6) rotate(-8deg);opacity:0}}
+@keyframes fadeUp{from{transform:translateY(16px);opacity:0}}
+@keyframes popIn{from{transform:scale(.85);opacity:0}}
+.subtitle{text-align:center;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.15);font-size:1.15rem;margin-bottom:20px}
+
+.container{width:94%;max-width:1160px;margin:0 auto}
+.fab{position:fixed;top:18px;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accent-dark);cursor:pointer;font-size:18px;z-index:250;transition:.15s}
+.fab:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accent-dark)}
+#muteBtn{right:18px}
+
+.card{background:var(--accent);border:6px solid rgba(255,255,255,.22);border-radius:16px;box-shadow:4px 4px rgba(0,0,0,.2);color:#fff}
+
+/* Toolbar */
+.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;animation:fadeUp .5s backwards}
+.btn{font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;padding:11px 16px;background:var(--accent);color:#fff;border:5px solid rgba(255,255,255,.25);border-radius:12px;box-shadow:0 4px 0 var(--accent-dark);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,background .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-dark)}
+.btn.teal{background:#22d3c5;border-color:#17a89d;box-shadow:0 4px 0 #17a89d}
+.btn.gold{background:#f59e0b;border-color:#d97706;box-shadow:0 4px 0 #b45309;color:#1a1a1a}
+.btn.red{background:#ef4444;border-color:#b91c1c;box-shadow:0 4px 0 #991b1b}
+.btn.blue{background:#3b82f6;border-color:#1d4ed8;box-shadow:0 4px 0 #1e40af}
+
+.title-bar{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+.list-title-input{font-family:'Titan One',cursive;font-weight:400;font-size:24px;text-align:center;color:#fff;background:rgba(0,0,0,.2);border:4px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 18px;width:100%;max-width:520px;outline:none;text-shadow:2px 2px 0 rgba(0,0,0,.2);transition:.2s}
+.list-title-input:focus{border-color:#ffd700;background:rgba(0,0,0,.3)}
+
+/* Tier Board */
+.tier-board-wrap{padding:14px;margin-bottom:24px;animation:popIn .45s cubic-bezier(.175,.885,.32,1.275)}
+.tier-board{display:flex;flex-direction:column;gap:8px;background:rgba(0,0,0,.22);padding:10px;border-radius:12px;border:3px solid rgba(255,255,255,.15)}
+.tier-row{display:flex;min-height:96px;background:rgba(0,0,0,.28);border-radius:12px;border:3px solid rgba(255,255,255,.15);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.tier-row.drag-over{border-color:#ffd700;box-shadow:0 0 16px rgba(255,215,0,.45)}
+.tier-row.can-assign{cursor:pointer}
+.tier-row.can-assign:hover{border-color:#22d3c5;box-shadow:0 0 14px rgba(34,211,197,.45)}
+.tier-row.can-assign .tier-items{cursor:pointer}
+
+.tier-label{width:110px;min-width:110px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-family:'Titan One',cursive;font-weight:400;font-size:32px;color:#1a1a1a;text-shadow:1px 1px 0 rgba(255,255,255,.45);cursor:text;word-break:break-word;line-height:1.1;border-right:4px solid rgba(0,0,0,.2);user-select:none;outline:none}
+.tier-label:focus{box-shadow:inset 0 0 0 4px #fff}
+
+.tier-items{flex:1;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:8px;padding:8px 10px;min-height:90px}
+.tier-items.empty-hint::after{content:'Drop items here or click an item to assign';font-size:13px;opacity:.45;font-weight:800;pointer-events:none;margin:auto}
+
+.tier-controls{width:46px;min-width:46px;background:rgba(0,0,0,.25);border-left:3px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0}
+.tc-btn{width:30px;height:24px;border:none;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;transition:.15s}
+.tc-btn:hover{background:rgba(255,255,255,.3);transform:scale(1.08)}
+.tc-btn.del:hover{background:#ef4444}
+
+/* Draggable Item Cards */
+.t-item{width:80px;height:80px;border-radius:12px;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.35);box-shadow:0 4px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:grab;user-select:none;overflow:hidden;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,border-color .18s}
+.t-item:hover{transform:translateY(-3px) scale(1.04);border-color:#ffd700;z-index:5}
+.t-item:active{cursor:grabbing;transform:scale(.96)}
+.t-item.dragging{opacity:.45;transform:scale(.92)}
+.t-item.selected{border-color:#22d3c5;box-shadow:0 0 0 3px #22d3c5,0 6px 12px rgba(0,0,0,.35);transform:translateY(-4px) scale(1.06)}
+.t-item img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.t-item .item-cap{position:absolute;bottom:0;inset-x:0;background:rgba(0,0,0,.72);color:#fff;font-size:10px;font-weight:900;padding:2px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.t-item.text-only{padding:6px;text-align:center;font-size:12px;font-weight:900;line-height:1.15;word-break:break-word;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,0,0,.2))}
+.t-item .rm-item{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;border:none;background:rgba(239,68,68,.92);color:#fff;font-size:10px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:6}
+.t-item:hover .rm-item{display:flex}
+
+/* Unranked Dock */
+.dock-wrap{padding:16px}
+.dock-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.dock-header h2{font-family:'Titan One',cursive;font-weight:400;font-size:1.45rem;text-shadow:2px 2px 0 rgba(0,0,0,.2)}
+.dock-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search-box{padding:9px 14px;border-radius:10px;border:3px solid rgba(255,255,255,.25);background:rgba(0,0,0,.22);color:#fff;font-family:inherit;font-weight:800;font-size:14px;outline:none;min-width:200px}
+.search-box::placeholder{color:rgba(255,255,255,.6)}
+.search-box:focus{border-color:#ffd700}
+.dock-pool{min-height:120px;background:rgba(0,0,0,.2);border:3px dashed rgba(255,255,255,.28);border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;transition:.2s}
+.dock-pool.drag-over{border-color:#ffd700;background:rgba(255,215,0,.1)}
+
+/* Quick Assign Bar (for tap/click accessibility & mobile) */
+.assign-bar{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);z-index:600;background:var(--accent);border:4px solid rgba(255,255,255,.3);border-radius:18px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;opacity:0;pointer-events:none;transition:.25s;max-width:94vw}
+.assign-bar.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.assign-bar span{font-size:13px;margin-right:4px}
+.ab-pill{padding:6px 12px;border-radius:10px;border:2px solid rgba(0,0,0,.25);font-family:'Titan One',cursive;font-weight:400;font-size:14px;color:#1a1a1a;cursor:pointer;transition:.15s}
+.ab-pill:hover{transform:scale(1.1)}
+.ab-cancel{padding:6px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-weight:900;font-size:12px;cursor:pointer}
+
+/* Modals */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:1000;justify-content:center;align-items:center;backdrop-filter:blur(8px);padding:16px}
+.modal.show{display:flex;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}}
+.mc{width:92%;max-width:440px;text-align:center;padding:22px;max-height:90vh;overflow-y:auto;animation:popIn .28s cubic-bezier(.175,.885,.32,1.275)}
+.mc h2{font-family:'Titan One',cursive;font-weight:400;margin-bottom:14px;font-size:1.6rem;text-shadow:2px 2px 0 rgba(0,0,0,.2)}
+.fg{display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:14px}
+.fg label{font-size:13px;text-transform:uppercase;letter-spacing:.6px;opacity:.9}
+.fg input[type=text],.fg input[type=url],.fg select{padding:11px 14px;border-radius:10px;border:3px solid rgba(255,255,255,.25);background:rgba(0,0,0,.24);color:#fff;font-family:inherit;font-weight:800;font-size:14px;outline:none}
+.fg input:focus{border-color:#ffd700}
+.fg input[type=color]{width:100%;height:42px;border:3px solid rgba(255,255,255,.3);border-radius:10px;background:none;cursor:pointer}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.c-dot{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.4);cursor:pointer;transition:.15s}
+.c-dot:hover{transform:scale(1.18)}
+.mb{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* Toasts */
+.toasts{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:2000;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:90%;max-width:360px}
+.toast{background:var(--toast-bg);color:var(--toast-text);padding:10px 18px;border-radius:10px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.3);opacity:0;transform:translateY(10px);transition:.25s;text-align:center}
+.toast.show{opacity:1;transform:none}
+
+/* Sidebar (matching BlookTools style) */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:1400;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.ov.show{opacity:1;pointer-events:auto}
+.sidebar{--sb-purple:#a34bc7;--sb-purple-dark:#7f3a9c;--sb-teal:#22d3c5;--sb-teal-dark:#17a89d;position:fixed;top:0;left:-320px;width:280px;max-width:85vw;height:100dvh;background:linear-gradient(180deg,var(--sb-purple) 0%,#8930ab 100%);border-right:5px solid var(--sb-purple-dark);z-index:1500;transition:left .4s cubic-bezier(.175,.885,.32,1.1);display:flex;flex-direction:column;box-shadow:10px 0 30px rgba(0,0,0,.5);overflow-y:auto}
+.sidebar.show{left:0}
+.sbh{display:flex;justify-content:center;align-items:center;position:relative;padding:30px 20px 20px;min-height:88px}
+.sbh h3{font-family:'Titan One',cursive;font-weight:400;font-size:2rem;color:#fff;letter-spacing:2px;text-shadow:3px 3px 0 var(--sb-purple-dark)}
+.sbx{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.16);color:#fff;cursor:pointer}
+.home{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 20px 20px;padding:14px 0;background:var(--sb-teal);border:3px solid var(--sb-teal-dark);border-radius:16px;box-shadow:0 5px 0 var(--sb-teal-dark);color:#fff;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;cursor:pointer}
+.sl{flex:1;padding:0 15px 16px;display:flex;flex-direction:column;gap:6px}
+.sl a{display:flex;align-items:center;gap:15px;padding:14px 18px;border-radius:14px;text-decoration:none;color:rgba(255,255,255,.9);font-weight:800;font-size:16px;transition:.2s}
+.sl a:hover{background:rgba(255,255,255,.15);transform:translateX(5px)}
+.sl a.active{background:#fff;color:var(--sb-purple);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.sl i{width:28px;text-align:center;font-size:20px}
+.sdiv{height:2px;background:rgba(255,255,255,.15);margin:15px 10px}
+.themes{padding:20px;border-top:2px solid rgba(255,255,255,.15);background:rgba(0,0,0,.1);color:#fff}
+.themes h4{font-family:'Titan One',cursive;font-weight:400;font-size:1rem;letter-spacing:1px;opacity:.9;margin-bottom:12px;text-align:center}
+.to{display:flex;gap:10px;flex-wrap:wrap}
+.sw{flex:1 1 42%;padding:12px 5px;border-radius:14px;border:3px solid rgba(0,0,0,.3);cursor:pointer;text-align:center;font-weight:900;font-size:12px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:.2s}
+.sw:hover{transform:translateY(-3px)}
+.sw.active{outline:3px solid #ffd700;outline-offset:3px}
+.sw.normal{background:linear-gradient(135deg,#0ce6f5,#0bc2cf)}
+.sw.dark{background:linear-gradient(135deg,#3a3d4d,#23263a)}
+.sw.seasonal{background:linear-gradient(135deg,#f72585,#b5179e)}
+.sw.custom{background:linear-gradient(135deg,#9a49aa,#7a039d)}
+.sw.wide{flex-basis:100%}
+.sub{display:none;flex-direction:column;gap:8px;padding:10px 0 4px 10px;border-left:3px solid rgba(255,255,255,.3);width:100%}
+.sub.show{display:flex}
+.sub .sw{width:100%;background:linear-gradient(135deg,#14264f,#b22234);font-size:11px}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;font-size:12px}
+.cl input[type=color]{width:42px;height:30px;border:2px solid rgba(255,255,255,.3);border-radius:8px;background:none;cursor:pointer}
+.cl select{border:2px solid rgba(255,255,255,.25);border-radius:8px;padding:6px;color:#fff;background:#75328d;font:inherit}
+.cpb{display:flex;gap:8px;margin-top:8px}
+.cpb .btn{flex:1;justify-content:center;padding:8px;font-size:12px}
+
+@media(max-width:768px){
+  .title{font-size:36px}
+  .tier-label{width:76px;min-width:76px;font-size:22px}
+  .t-item{width:64px;height:64px}
+  .tier-controls{width:38px;min-width:38px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){
+var K='blooktools_custom_theme';
+function ok(v,d){return /^#[0-9a-f]{6}$/i.test(v)?v:d}
+function h2r(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function lum(r){return(.299*r[0]+.587*r[1]+.114*r[2])/255}
+function mix(r,k){return r.map(function(v){return Math.round(v*k)})}
+function hex(r){return'#'+r.map(function(v){return('0'+v.toString(16)).slice(-2)}).join('')}
+function dark(h,max){var r=h2r(h);while(lum(r)>max)r=mix(r,.9);return r}
+window.btCustom=function(c){c=c||{};var t=dark(ok(c.top,'#0bc2cf'),.62),b=dark(ok(c.bottom,'#349aef'),.62),a=dark(ok(c.accent,'#9a49aa'),.5),s=document.documentElement.style;
+s.setProperty('--bg-top',hex(t));s.setProperty('--bg-bottom',hex(b));s.setProperty('--accent',hex(a));s.setProperty('--accent-dark',hex(mix(a,.72)));s.setProperty('--up-bg',hex(mix(a,.78)))};
+window.btClearCustom=function(){var s=document.documentElement.style;['--bg-top','--bg-bottom','--accent','--accent-dark','--up-bg'].forEach(function(p){s.removeProperty(p)})};
+try{var t=localStorage.getItem('blooktools_theme');if(t&&t!=='normal'){document.documentElement.setAttribute('data-theme',t);if(t==='custom')btCustom(JSON.parse(localStorage.getItem(K)||'{}'))}}catch(e){}
+})();
+</script>
+</head>
+<body>
+<div class="background"></div><div class="bgBlooks" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"><canvas id="fwc"></canvas></div>
+
+<button id="muteBtn" class="fab" type="button" aria-label="Mute sound effects"><i id="muteIcon" class="fa-solid fa-volume-high"></i></button>
+
+<div id="ov" class="ov"></div>
+<nav id="sidebar" class="sidebar" aria-label="Site navigation">
+  <div class="sbh"><h3>BlookTools</h3><button class="sbx" id="sbClose" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+  <button class="home" id="homeBtn" type="button"><i class="fa-solid fa-house"></i> Home</button>
+  <div class="sl">
+    <a href="leaderboard" data-page="leaderboard"><i class="fa-solid fa-trophy"></i> Leaderboard</a>
+    <a href="guess" data-page="guess"><i class="fa-solid fa-question"></i> Guess the Blooktuber</a>
+    <a href="tierlist" class="active" data-page="tierlist"><i class="fa-solid fa-layer-group"></i> Tier List Maker</a>
+    <a href="custom" data-page="custom"><i class="fa-solid fa-gear"></i> Custom</a>
+    <a href="https://b.blooktools.com" target="_blank" rel="noopener"><i class="fa-brands fa-safari"></i> Blookbase</a>
+    <div class="sdiv"></div>
+    <a href="https://forms.gle/UdtzPTVHsx26kqJS9" target="_blank" rel="noopener"><i class="fa-solid fa-lightbulb"></i> Suggestions</a>
+    <a href="https://discord.gg/DkfmANQBzw" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Discord</a>
+  </div>
+  <div class="themes"><h4>THEME</h4><div class="to">
+    <div class="sw normal active" data-theme="normal" role="button" tabindex="0">☀️ Normal</div>
+    <div class="sw dark" data-theme="dark" role="button" tabindex="0">🌙 Dark</div>
+    <div class="sw seasonal wide" id="swSeason" role="button" tabindex="0">🍂 Seasonal ▾</div>
+    <div class="sub" id="seasonSub">
+      <div class="sw winter" data-theme="winter" role="button" tabindex="0">❄️ Winter</div>
+      <div class="sw spring" data-theme="spring" role="button" tabindex="0">🌸 Spring</div>
+      <div class="sw autumn" data-theme="autumn" role="button" tabindex="0">🍂 Autumn</div>
+      <div class="sw independence" data-theme="independence" role="button" tabindex="0">🎆 Independence</div>
+    </div>
+    <div class="sw custom wide" data-theme="custom" role="button" tabindex="0">🎨 Custom</div>
+    <div class="sub" id="customPanel">
+      <label class="cl">Background top<input type="color" id="cTop"></label>
+      <label class="cl">Background bottom<input type="color" id="cBot"></label>
+      <label class="cl">Card color<input type="color" id="cAcc"></label>
+      <label class="cl">Effect<select id="cFx"><option value="none">None</option><option value="snow">❄️ Snow</option><option value="petals">🌸 Petals</option><option value="leaves">🍂 Leaves</option><option value="fireworks">🎆 Fireworks</option><option value="blooks">🐥 Blooks</option></select></label>
+      <div class="cpb"><button class="btn" id="cRand" type="button">🎲 Random</button><button class="btn" id="cReset" type="button">Reset</button></div>
+    </div>
+  </div></div>
+</nav>
+
+<header>
+  <h1 class="title" id="titleBtn" role="button" tabindex="0">BlookTools</h1>
+  <div class="subtitle">Tier List Maker 🏆</div>
+</header>
+
+<main class="container">
+  <div class="toolbar">
+    <button class="btn teal" id="addTierBtn" type="button"><i class="fa-solid fa-plus"></i> Add Tier</button>
+    <button class="btn gold" id="addItemBtn" type="button"><i class="fa-solid fa-image"></i> Add Custom Item</button>
+    <button class="btn blue" id="presetSelectBtn" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i> Presets</button>
+    <button class="btn" id="exportImgBtn" type="button"><i class="fa-solid fa-camera"></i> Save Image</button>
+    <button class="btn red" id="resetBoardBtn" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+  </div>
+
+  <div class="card tier-board-wrap" id="captureArea">
+    <div class="title-bar">
+      <input type="text" id="listTitle" class="list-title-input" value="Blooktuber Tier List" aria-label="Tier list title" maxlength="60">
+    </div>
+    <div class="tier-board" id="tierBoard"></div>
+  </div>
+
+  <div class="card dock-wrap">
+    <div class="dock-header">
+      <h2><i class="fa-solid fa-box-open"></i> Unranked Pool (<span id="poolCount">0</span>)</h2>
+      <div class="dock-filters">
+        <input type="text" id="poolSearch" class="search-box" placeholder="Filter items..." aria-label="Filter unranked items">
+        <button class="btn" id="clearPoolBtn" type="button" style="padding:9px 12px;font-size:13px"><i class="fa-solid fa-trash"></i> Clear Pool</button>
+      </div>
+    </div>
+    <div class="dock-pool" id="dockPool" data-zone="pool"></div>
+  </div>
+</main>
+
+<!-- Quick Tap Assign Bar -->
+<div class="assign-bar" id="assignBar">
+  <span id="assignLabel">Move to:</span>
+  <div id="assignButtons" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  <button class="ab-cancel" id="assignCancel" type="button">Cancel</button>
+</div>
+
+<!-- Tier Settings Modal -->
+<div id="tierModal" class="modal" role="dialog" aria-modal="true">
+  <div class="card mc">
+    <h2>Edit Tier</h2>
+    <div class="fg">
+      <label for="tmLabel">Tier Label</label>
+      <input type="text" id="tmLabel" maxlength="24" placeholder="e.g. S, GOAT, Mid...">
+    </div>
+    <div class="fg">
+      <label for="tmColor">Label Color</label>
+      <input type="color" id="tmColor">
+      <div class="swatches" id="colorSwatches"></div>
+    </div>
+    <div class="mb">
+      <button class="btn red" id="tmClearRow" type="button"><i class="fa-solid fa-broom"></i> Empty Row</button>
+      <button class="btn teal" id="tmSave" type="button"><i class="fa-solid fa-check"></i> Save</button>
+      <button class="btn" id="tmClose" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Custom Item Modal -->
+<div id="itemModal" class="modal" role="dialog" aria-modal="true">
+  <div class="card mc">
+    <h2>Add Custom Item</h2>
+    <div class="fg">
+      <label for="imName">Item Name / Text</label>
+      <input type="text" id="imName" maxlength="32" placeholder="e.g. Astronaut, Waymore...">
+    </div>
+    <div class="fg">
+      <label for="imImgUrl">Image URL (Optional)</label>
+      <input type="url" id="imImgUrl" placeholder="https://...">
+    </div>
+    <div class="fg">
+      <label for="imFile">Or Upload Image(s) from Device</label>
+      <input type="file" id="imFile" accept="image/*" multiple style="font-size:13px;color:#fff">
+    </div>
+    <div class="mb">
+      <button class="btn gold" id="imAdd" type="button"><i class="fa-solid fa-plus"></i> Add to Pool</button>
+      <button class="btn" id="imClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Presets Modal -->
+<div id="presetModal" class="modal" role="dialog" aria-modal="true">
+  <div class="card mc">
+    <h2>Load Preset Pool</h2>
+    <p style="font-size:14px;opacity:.9;margin-bottom:14px">Choose a preset pack to load into your tier list!</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn teal" id="preBlooktubers" type="button" style="justify-content:center"><i class="fa-solid fa-users"></i> All Blooktubers (59 Creators)</button>
+      <button class="btn blue" id="preEmpty" type="button" style="justify-content:center"><i class="fa-solid fa-file"></i> Blank Canvas (Empty Pool)</button>
+    </div>
+    <div class="mb">
+      <button class="btn" id="preClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script>
+const STATE_KEY = 'blooktools_tierlist_v1';
+const THEME_KEY = 'blooktools_theme';
+const CUSTKEY = 'blooktools_custom_theme';
+
+const defImg = "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fyt3.googleusercontent.com%2Fytc%2FAIdro_l1w6Mc5WEokWWYbrNNP_5BEshKUO25cIZVOqiU6AojVw%3Ds900-c-k-c0x00ffffff-no-rj&f=1&nofb=1&ipt=9e9827da110a3ddd46c8388025131ce04094fdaa5ea06308022c4c6612b4d6ff";
+
+const BLOOKTUBERS = [
+  ["Waymore","https://yt3.googleusercontent.com/fpVQ5VoYlN-UptRogESSqHnxEX61T-7YW1YNGObVrFX2w_1jBO-njl76kt-6vkPF_2cC9x66kQ=s800-c-k-c0x00ffffff-no-rj"],
+  ["iBlooket","https://yt3.googleusercontent.com/OmDwNKSgt4mxydmndADjlva5mWYKLVpm2BGLrzMlU7GWIRTgE3eReMX40s147P31K4Z1k51Phg=s800-c-k-c0x00ffffff-no-rj"],
+  ["BIL","https://yt3.googleusercontent.com/vWuC0e00QIpkpWhkt30Vfc8ogrOL2ego-TH_B55U-EC4Xf-WmiInutIW7gLvtrLmUs6yt4eZPNg=s800-c-k-c0x00ffffff-no-rj"],
+  ["Blooket","https://yt3.googleusercontent.com/ytc/AIdro_n9MuS8YZrvKTzvVPJhLaRlgDjUouMy9flhM8rbKox6epI=s800-c-k-c0x00ffffff-no-rj"],
+  ["Unblooked","https://yt3.googleusercontent.com/w_Hs7-L_VL_uZGxhSfncFe7aZfhRjkP5O1BF2NjukAKYbGfSeFcLeCYTDfyfNnRH95l32Aj6DA=s800-c-k-c0x00ffffff-no-rj"],
+  ["Monkey Master","https://yt3.ggpht.com/vHPdt2TV8_lN5eYY6ODGprTOb2rLt9Z0PHCA8I5n0vwvcvzrFCo-0ZC3B9MR7M16hyZMcIgT4miW-w=s400-c-fcrop64=1,38000000c7ffffff-rw-nd-v1"],
+  ["Lag0n","https://yt3.googleusercontent.com/julFl0T-gE3UE_W_PQLYLc_X4EDaOhsPl6vD-qAQ44qy_NgDgyWs-j9--HAadCfn3zhp05xfRg=s800-c-k-c0x00ffffff-no-rj"],
+  ["Blooket Ace","https://yt3.googleusercontent.com/qfQMmUYa3shmyhWigiZwO0T-shBfKTJ09Nv1L9W3dUQWuIhlNGk6ZGGC14Yqz1uaMmLmrm25=s800-c-k-c0x00ffffff-no-rj"],
+  ["FastyJay","https://yt3.googleusercontent.com/VuM8z5VYXi_TIw7dr0z5mg9O6fwzy8lzOGUFTR63zmciyPMVzB8ORpnSAwdcs_AUISyBHH0K=s800-c-k-c0x00ffffff-no-rj"],
+  ["theblooketgamer","https://yt3.googleusercontent.com/IbwGyfwHd4-lH4gA69Uns3iHqwO9VnyM4azJEca1sjiRn2yEzZf5vDBbs0zC4hjvEzK4en3L=s800-c-k-c0x00ffffff-no-rj"],
+  ["Blooket Gods","https://yt3.googleusercontent.com/f0PsafM-0nW8e0CGsGMZnwfpmHeBJ48AO3GQEoJRALPjI95md4n8VFiN8Q1aQ_prZHPjXY8YfQ=s800-c-k-c0x00ffffff-no-rj"],
+  ["Slade2","https://yt3.googleusercontent.com/xcACNowE58NcX9Cvp7bHHhnOwJdmPMYgm1KnWD1I4UKARwl7hQw_QJYWOHRpIkdtLNjVVaRexg=s120-c-k-c0x00ffffff-no-rj"],
+  ["JustaPanda","https://yt3.googleusercontent.com/kkz1dMJi7Lbnv4QbrCOEOlGGwjslE8emd3jHpNpT4JayVESMM1CMM0LvzC2L_Iw2R457266n=s256-c-k-c0x00ffffff-no-rj"],
+  ["Blooket Insane","https://ac.blooket.com/marketassets/blooks/timthealien.svg"],
+  ["notRIC","https://yt3.googleusercontent.com/qC52cG4ReXALa5C8j_pgLnFDX_cYQv9q4Ps8Ldp0kMFgbRyYPdGCGjUmn4Rx0LYt2aYOEChP=s800-c-k-c0x00ffffff-no-rj"],
+  ["SRN Games","https://yt3.googleusercontent.com/JsVykeiTKj9vJGwD1iNvzE2znEaVwdiCcbrgtNb8-HLfB4CFW24AeQwXkw87NNY8znH2lmwi=s800-c-k-c0x00ffffff-no-rj"],
+  ["BlooketBam","https://yt3.googleusercontent.com/aFNdNrcYHFMPYonDeyBJ_kiEtYcinQ4UtemafkNBwprzM4bBmDlfkWOGHLDaqcvE6yhGfnYrFQ=s256-c-k-c0x00ffffff-no-rj"],
+  ["Twisted Bread","https://yt3.googleusercontent.com/RFzqZI0f0iEEDVO7eub262ajY7d_AHG0TaYHvG_AF19tecRVqelU4WVgF2DPLYHE6AGDzPkG8bY=s256-c-k-c0x00ffffff-no-rj"],
+  ["Pig55","https://yt3.googleusercontent.com/D8v4jgmppYAy3lseL7_c_TUXZLiKKEiTe2j_xNbQW1EW9l57wGHuNvlPoB4k6r9OukttkjGiy3I=s256-c-k-c0x00ffffff-no-rj"],
+  ["Blooket Elite","https://yt3.googleusercontent.com/dK4xmnwEWzflE11UaFoy_KMR5amTBVofIz02wbU5KgiI1DVJpKnZcU2I6buwgbmLtckYi1zv9g=s256-c-k-c0x00ffffff-no-rj"],
+  ["Turtelix","https://yt3.googleusercontent.com/NpQWymyF7p75tokBKNl2TdqhmuejQIm7y5A1WPtlC8JuAIL7Kc8NFft-OCmNyG9TG2B0FY-B=s800-c-k-c0x00ffffff-no-rj"],
+  ["Green astronaut","https://yt3.googleusercontent.com/5HAD5jYBrkxa1xkRDbAYULmxszJQprUc-nPkjIJL1ImCQdrIuxb_2Y4MwIgwV_JDt2J2Ab2wUw=s256-c-k-c0x00ffffff-no-rj"],
+  ["Blooket Warrior","https://yt3.googleusercontent.com/it5rmpwxDWxJktHp4E3KWslikkQQ9xuWFpJ-kvVAQdnEAy_aTriFrRthtJmV_LzfZ1ib_--rOg=s800-c-k-c0x00ffffff-no-rj"],
+  ["Breadblook","https://yt3.googleusercontent.com/wbX1Jpx98sdITz7hx7qoSECT2XEDGEhLiFlGGrxgyRlfFmOD1xBEwYWAbg3VfmLc1HRSWuf88-w=s800-c-k-c0x00ffffff-no-rj"],
+  ["TOBP Blooket","https://yt3.googleusercontent.com/ehoKyf4WeApkzFwTBx5jlB1CkZb5EejtkVvWMZGaVm41HAd7qBog2pmhhPtSI6ceH2WZWOREcqU=s256-c-k-c0x00ffffff-no-rj"],
+  ["YouLostMan","https://yt3.googleusercontent.com/VUW4XPzxbAW7jvsmJwvrIxCnYZ4ZFzGYjo87k7k2SvuOmMONcNcv4dzz2RvOV40D7vEkklJmCBs=s800-c-k-c0x00ffffff-no-rj"],
+  ["Peetwick","https://yt3.googleusercontent.com/XupwnkZIgVmXhVelkGEtqKPSbwtRlQrmF3a1gqk1w4qhzJkfOllwwMQX0Egiss2cMPhfoFbMBQ=s800-c-k-c0x00ffffff-no-rj"],
+  ["Cosmic Dragon","https://yt3.googleusercontent.com/WDhBu9_C1_Li24ytFNwDMqN_eqPeXTHXCJ4I2fbAWyHMLjmIrpm4ivIqwRnwWjoX_wstQVq0sio=s800-c-k-c0x00ffffff-no-rj"],
+  ["TheBlooketBro","https://yt3.googleusercontent.com/KLRrnSMPbo59fJaqFBr8t0MHVKdcOdXS_qR0MMkXeccqUPmakVF5RzruPfEO0pr51YOkviyP1sE=s256-c-k-c0x00ffffff-no-rj"],
+  ["XpBlooket32","https://yt3.googleusercontent.com/vaQMF1KimpHRD-2losjh2OAomw_AoHLxz3as9n7RtdpT1F9HLhWCVXd3a1RnobFd1CJyaFOz=s256-c-k-c0x00ffffff-no-rj"],
+  ["BlookFun","https://yt3.googleusercontent.com/88v-cl3OgDOYElVCrELzSCIvnMf_cPFm7_Y-jqzQaMnA19Yacibr-Tw718y53sWxgvdbbYiWOQ=s256-c-k-c0x00ffffff-no-rj"],
+  ["TheBlooketDude","https://yt3.googleusercontent.com/3gDy-EvuADRawQGXUqjLPiBEKYqDjKpfUfWuV0s6UnTPWOME-WKbbA7Mlex0UtKU7jYkIHEX7A=s256-c-k-c0x00ffffff-no-rj"],
+  ["Blooket Blitz","https://yt3.googleusercontent.com/iC2Iy2Ru5-wGjnRf949EXWhTyhb0Mzb08LrAHP9_MhPLr-CkwMDUQ3AvPkcl167FZyQGeLcMHw=s256-c-k-c0x00ffffff-no-rj"],
+  ["KoolKid","https://yt3.googleusercontent.com/DbDqelZlcX3qzPbMhluKY-6rG3_K9xgnfpVyL7RpLxJ-2Oruyx9AzO51ZHvPEFPCDGcSEe92zQ=s256-c-k-c0x00ffffff-no-rj"],
+  ["Panda Blooket","https://yt3.googleusercontent.com/c6Th0sFvyGAZNY4XR6kV0DTw3vu0r8IMO4zceBYMNQv6uIGXSu_loDtYCnecfeeVFmo3MF38=s800-c-k-c0x00ffffff-no-rj"],
+  ["Blooklet","https://yt3.googleusercontent.com/qrfdS1J5B9t4JkMwgpY9UTzxdDltBCDFdcOUHnCvYd_TYTApVxwzEqgyROeDwjyLtpE_ehVk=s800-c-k-c0x00ffffff-no-rj"],
+  ["Caterpillar9","https://yt3.googleusercontent.com/Z_gfa-nheOPveNJSeraE6o1jaIKwZr10b67_pSYudbMmihoYJ_e1yiMdTINNmxgYnz54E9tPKMw=s800-c-k-c0x00ffffff-no-rj"],
+  ["Alber","https://yt3.googleusercontent.com/EE6fJchL76dOZAOgzV5x8ZRd4_zrWxq26eYtjSG3aiX7QVPPEcE7C2ViL7wA4AyN7TwWwv68bA=s800-c-k-c0x00ffffff-no-rj"],
+  ["Blooket Studio","https://yt3.googleusercontent.com/cipU1kNo9hXwrbFvGUGr6SuMxfaxdL4iHLHTqbNC2KC7qzNh4IIUfo6UcxbLA4MCEcv08UG-CA=s800-c-k-c0x00ffffff-no-rj"],
+  ["Mr noble wywy","https://yt3.googleusercontent.com/dRi2fR45zyViyRwN5hek0j3KLfmk5L1kzpbLht_ey0jOAp4QsKIMfwtnkG_qxJOPPpanpJjCqQ=s800-c-k-c0x00ffffff-no-rj"],
+  ["imbac","https://yt3.googleusercontent.com/m8wXh9fT6lDwuMjW9SER4YvY-qCTzGGMjHjA3HxHjDHxDfIhmDgzr4Nlb9gGXgHKFM7Y3ac-gg=s800-c-k-c0x00ffffff-no-rj"],
+  ["Cereal.For.Blooket","https://yt3.googleusercontent.com/iwc7v3Qc_OFfWVp9EFcHu6q0yIfzcqqoVHRpgjLAZlYCdjsqusUFmV8wX3JeGLOTo66Ynn3r=s3840-c-k-c0x00ffffff-no-rj"],
+  ["Blook Master","https://yt3.googleusercontent.com/cU5e1UhyIL87C5TnQUkPcEhY6a_n21xq7LC_ZSjWXbPAzclYzArPrI0OTAD5UuHMmQhoO_azFQ=s256-c-k-c0x00ffffff-no-rj"],
+  ["Matt Lett","https://yt3.googleusercontent.com/-bZqhGl9eXQcj9b8SAGJ6a1XFH3kfcAU47gB4GAFXoLF_-4v70dd8y93lQPWT6Z45JmeYfeJ=s800-c-k-c0x00ffffff-no-rj"],
+  ["KingTurtleYT","https://mathuniverse.online/idk.png"],
+  ["Abejonio","https://yt3.googleusercontent.com/fxgDklcq49L_cY40ThnT07yrCUJYOM_1rc_OonAgwQNVlgafrNTKyMXNeGIi7Hc73QuK0r5cIA=s256-c-k-c0x00ffffff-no-rj"],
+  ["devydude","https://yt3.googleusercontent.com/82_-eeP7esEr9yAUwH5ptM3Wdt5a5orlAVOTXIxfdDUqCT8UMTBzzZEzcozNuAtBNbXNpSTUXQ=s256-c-k-c0x00ffffff-no-rj"],
+  ["the blooket guy","https://yt3.googleusercontent.com/EUd8SpzHmTo4OpcaKk2BKH08vkoYbDidXJrspHi09WfIfCBp5IJlBHO8h9TSri87ZDZcxu_L=s256-c-k-c0x00ffffff-no-rj"],
+  ["Redkit","https://yt3.googleusercontent.com/kz_FVJ-NwB4I0AajOBUkRQuV2V02r1tEoqJ3NqFFOZlSg3roGVtSeJhaNJAaYy_Yl7cPXKqmog=s256-c-k-c0x00ffffff-no-rj"],
+  ["Spideycraz","https://yt3.googleusercontent.com/xTUHUV4XHSlfgXDKdNcVdd4aGjuOwzq_bWFPD2oBNPlyfQP6Qy3QJLYgtvJN1AVCttZpeKrH=s256-c-k-c0x00ffffff-no-rj"],
+  ["prasanna27","https://yt3.googleusercontent.com/cc_RhZBtv3betmir8fdLSgyQYZ7kYC-x5VlwFxNUSJABYLRNOlrTtq5obVVnr-14umpZ-rq-OQ=s256-c-k-c0x00ffffff-no-rj"],
+  ["eculpaltry","https://yt3.googleusercontent.com/2IozT33UkKjOMC8buKpEGCSTd4T7MzBb9i3ImD_0snP_B5RYUMA8t5E2al0j4dEATWjXA7iX0w=s800-c-k-c0x00ffffff-no-rj"],
+  ["VBlooket Master","https://yt3.googleusercontent.com/ITdFbEu2CfeoPEWsNCW60s_K9LsMEb-hDTrclFhQYJ9TYchUhypMj9Bx6oCXpo4pnw9esprb40I=s800-c-k-c0x00ffffff-no-rj"],
+  ["Ben Stewart","https://yt3.googleusercontent.com/iLsJ4N_a5ngPBxnuueywuzSAhjcNWKs_EcvI5bmX0fG7c0a_8jQeCBsLApuGg5hK9zJ0ax5MSw=s800-c-k-c0x00ffffff-no-rj"],
+  ["GilbyWorldYT 2.0","https://yt3.googleusercontent.com/cyIz-Lnb2HL-jsEvcm8uukB5RqGY7ECnGEzToTu5-UgRcpzmA56ME6m-SbE2hLPh4SLMXr2dMg=s800-c-k-c0x00ffffff-no-rj"],
+  ["Proking","https://yt3.googleusercontent.com/fREe0n3uTWXkFTzeYjMWIuGgb4OqGS4I9LZ9-eAz86bN-fqAaB_8T3vWzuLW1sDB05CFI4dW1g=s256-c-k-c0x00ffffff-no-rj"],
+  ["Pretti","https://yt3.googleusercontent.com/5B0r5lGIxCCa-l-ng6w0Yi0QHVfZ5U2lG0HjD6ouMobW2-KWnA_WsBfq6onKDzYx1-fH8qQB=s800-c-k-c0x00ffffff-no-rj"],
+  ["PenguinDude","https://yt3.googleusercontent.com/g7jLvhNyUL08t3aBA1T347dt6sy01BhZvBGVaWRAj2NnihY0PuPCvZqbZFAMBkZpX0wEFHUPDmo=s900-c-k-c0x00ffffff-no-rj"],
+  ["superSpookX","https://yt3.googleusercontent.com/UUfNtYiWU3ZSSRNmfIj0FhVyrAYkbQ-uvF7cdpa4PTtEM_RRMYMpLj7bYcd4Xls0rWTK0kst=s900-c-k-c0x00ffffff-no-rj"],
+  ["Boss of blooket","https://yt3.googleusercontent.com/58SORscO8Akp0RTS6ZCXEWZxtBlZC_Uq_D-EgBAWXwajryKmbX7RZ-dXePgLEUDGz3GT4yqMhg=s900-c-k-c0x00ffffff-no-rj"],
+  ["ruinz","https://yt3.googleusercontent.com/AhJE8QmOPd4qqGV4eKIg3H6-JVowzkJfrSHfe-ZA1f5rzpn0nK07_kXqdmMswf3ToW9O3Nm9mDo=s900-c-k-c0x00ffffff-no-rj"],
+  ["The Blooket Pro","https://yt3.googleusercontent.com/URwc4AH6vFuf3-lmPIn8TtNxRBT4EgS3XzaWWU_y1SyyqwJ8KdXBfzIWnljMVtq-bg4mmuiL1w=s900-c-k-c0x00ffffff-no-rj"]
+];
+
+const DEFAULT_TIERS = [
+  { id: 't-s', label: 'S', color: '#ff7f7f' },
+  { id: 't-a', label: 'A', color: '#ffbf7f' },
+  { id: 't-b', label: 'B', color: '#ffdf7f' },
+  { id: 't-c', label: 'C', color: '#ffff7f' },
+  { id: 't-d', label: 'D', color: '#bfff7f' },
+  { id: 't-f', label: 'F', color: '#7fbfff' }
+];
+
+const COLOR_PRESETS = ['#ff7f7f','#ffbf7f','#ffdf7f','#ffff7f','#bfff7f','#7fff7f','#7fffff','#7fbfff','#7f7fff','#ff7fff','#d8b4fe','#f472b6','#fbbf24','#94a3b8'];
+
+let state = {
+  title: 'Blooktuber Tier List',
+  tiers: [],
+  items: [] // { id, name, img, zone: 'pool' | tierId }
+};
+
+let muted = false, theme = 'normal', draggedId = null, selectedItemId = null, editingTierId = null;
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sndGood = new Audio("https://blooktools.com/correctanswer.MP3");
+const sndSelect = new Audio("https://blooktools.com//select.ogg");
+const sndCompare = new Audio("https://blooktools.com//compare.ogg");
+const play = a => { if (!muted) { a.currentTime = 0; a.play().catch(()=>{}); } };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const uid = () => 'id-' + Math.random().toString(36).slice(2, 9);
+
+function toast(m) {
+  const c = $('toasts'), e = document.createElement('div');
+  e.className = 'toast'; e.textContent = m; c.appendChild(e);
+  requestAnimationFrame(() => e.classList.add('show'));
+  setTimeout(() => { e.classList.remove('show'); setTimeout(() => e.remove(), 300); }, 2300);
+}
+
+/* ───────── Persistence ───────── */
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function makeItemsFromList(list) {
+  return list.map(([name, img]) => ({ id: uid(), name, img: img || '', zone: 'pool' }));
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.tiers) && parsed.tiers.length && Array.isArray(parsed.items)) {
+        state = parsed;
+        return;
+      }
+    }
+  } catch (e) {}
+  state = {
+    title: 'Blooktuber Tier List',
+    tiers: DEFAULT_TIERS.map(t => ({ ...t })),
+    items: makeItemsFromList(BLOOKTUBERS)
+  };
+  saveState();
+}
+
+/* ───────── Rendering ───────── */
+function createItemEl(item) {
+  const el = document.createElement('div');
+  el.className = 't-item' + (item.img ? '' : ' text-only') + (selectedItemId === item.id ? ' selected' : '');
+  el.draggable = true;
+  el.dataset.id = item.id;
+  el.title = item.name;
+
+  if (item.img) {
+    el.innerHTML = `<img src="${esc(item.img)}" alt="${esc(item.name)}" onerror="this.onerror=null;this.src='${defImg}'"><span class="item-cap">${esc(item.name)}</span>`;
+  } else {
+    el.textContent = item.name;
+  }
+
+  const rm = document.createElement('button');
+  rm.className = 'rm-item';
+  rm.type = 'button';
+  rm.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+  rm.title = 'Remove item';
+  rm.onclick = e => {
+    e.stopPropagation();
+    state.items = state.items.filter(x => x.id !== item.id);
+    if (selectedItemId === item.id) selectItem(null);
+    saveState(); renderAll();
+  };
+  el.appendChild(rm);
+
+  // Drag events
+  el.addEventListener('dragstart', e => {
+    draggedId = item.id;
+    el.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', item.id);
+  });
+  el.addEventListener('dragend', () => {
+    draggedId = null;
+    el.classList.remove('dragging');
+    document.querySelectorAll('.drag-over').forEach(z => z.classList.remove('drag-over'));
+  });
+
+  // Click to select for quick tap-assign or tier click
+  el.addEventListener('click', e => {
+    e.stopPropagation();
+    play(sndSelect);
+    selectItem(selectedItemId === item.id ? null : item.id);
+  });
+
+  return el;
+}
+
+function setupDropZone(zoneEl, zoneId) {
+  zoneEl.addEventListener('dragover', e => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    zoneEl.closest('.tier-row, .dock-pool')?.classList.add('drag-over');
+  });
+  zoneEl.addEventListener('dragleave', e => {
+    if (!zoneEl.contains(e.relatedTarget)) {
+      zoneEl.closest('.tier-row, .dock-pool')?.classList.remove('drag-over');
+    }
+  });
+  zoneEl.addEventListener('drop', e => {
+    e.preventDefault();
+    zoneEl.closest('.tier-row, .dock-pool')?.classList.remove('drag-over');
+    const id = e.dataTransfer.getData('text/plain') || draggedId;
+    if (!id) return;
+    moveItem(id, zoneId, e.target.closest('.t-item')?.dataset.id || null);
+  });
+}
+
+function moveItem(itemId, targetZone, beforeItemId = null) {
+  const idx = state.items.findIndex(x => x.id === itemId);
+  if (idx === -1) return;
+  const [item] = state.items.splice(idx, 1);
+  item.zone = targetZone;
+
+  if (beforeItemId && beforeItemId !== itemId) {
+    const bIdx = state.items.findIndex(x => x.id === beforeItemId);
+    if (bIdx !== -1) state.items.splice(bIdx, 0, item);
+    else state.items.push(item);
+  } else {
+    state.items.push(item);
+  }
+  play(sndCompare);
+  saveState();
+  renderAll();
+}
+
+function renderTiers() {
+  const board = $('tierBoard');
+  board.innerHTML = '';
+
+  state.tiers.forEach((tier, index) => {
+    const row = document.createElement('div');
+    row.className = 'tier-row' + (selectedItemId ? ' can-assign' : '');
+
+    // Label (inline editable, or assigns selected item if one is selected)
+    const label = document.createElement('div');
+    label.className = 'tier-label';
+    label.style.backgroundColor = tier.color;
+    label.contentEditable = true;
+    label.spellcheck = false;
+    label.textContent = tier.label;
+    label.title = 'Click to rename tier (or assign selected item)';
+    label.addEventListener('blur', () => {
+      const val = label.textContent.trim() || tier.label;
+      tier.label = val.slice(0, 24);
+      label.textContent = tier.label;
+      saveState();
+      updateAssignBar();
+    });
+    label.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); label.blur(); }
+    });
+
+    row.addEventListener('click', e => {
+      if (!selectedItemId) return;
+      if (e.target.closest('.tier-controls') || e.target.closest('.t-item')) return;
+      if (e.target.closest('.tier-label')) {
+        e.preventDefault();
+        label.blur();
+      }
+      e.stopPropagation();
+      const targetId = selectedItemId;
+      selectItem(null);
+      moveItem(targetId, tier.id);
+    });
+
+    // Drop area
+    const itemsBox = document.createElement('div');
+    itemsBox.className = 'tier-items';
+    const tierItems = state.items.filter(x => x.zone === tier.id);
+    if (!tierItems.length) itemsBox.classList.add('empty-hint');
+    tierItems.forEach(item => itemsBox.appendChild(createItemEl(item)));
+    setupDropZone(itemsBox, tier.id);
+
+    // Controls
+    const ctrls = document.createElement('div');
+    ctrls.className = 'tier-controls';
+    ctrls.innerHTML = `
+      <button class="tc-btn" data-act="gear" title="Tier Color & Options"><i class="fa-solid fa-gear"></i></button>
+      <button class="tc-btn" data-act="up" title="Move Tier Up" ${index === 0 ? 'disabled style="opacity:.35"' : ''}><i class="fa-solid fa-chevron-up"></i></button>
+      <button class="tc-btn" data-act="down" title="Move Tier Down" ${index === state.tiers.length - 1 ? 'disabled style="opacity:.35"' : ''}><i class="fa-solid fa-chevron-down"></i></button>
+      <button class="tc-btn del" data-act="del" title="Delete Tier"><i class="fa-solid fa-trash"></i></button>
+    `;
+
+    ctrls.querySelector('[data-act="gear"]').onclick = () => openTierModal(tier.id);
+    ctrls.querySelector('[data-act="up"]').onclick = () => {
+      if (index > 0) {
+        [state.tiers[index - 1], state.tiers[index]] = [state.tiers[index], state.tiers[index - 1]];
+        saveState(); renderAll();
+      }
+    };
+    ctrls.querySelector('[data-act="down"]').onclick = () => {
+      if (index < state.tiers.length - 1) {
+        [state.tiers[index + 1], state.tiers[index]] = [state.tiers[index], state.tiers[index + 1]];
+        saveState(); renderAll();
+      }
+    };
+    ctrls.querySelector('[data-act="del"]').onclick = () => {
+      if (state.tiers.length <= 1) { toast('You need at least 1 tier!'); return; }
+      state.items.forEach(x => { if (x.zone === tier.id) x.zone = 'pool'; });
+      state.tiers.splice(index, 1);
+      saveState(); renderAll();
+      toast(`Deleted "${tier.label}" tier`);
+    };
+
+    row.appendChild(label);
+    row.appendChild(itemsBox);
+    row.appendChild(ctrls);
+    board.appendChild(row);
+  });
+}
+
+function renderPool() {
+  const pool = $('dockPool');
+  const q = $('poolSearch').value.trim().toLowerCase();
+  pool.innerHTML = '';
+
+  const unranked = state.items.filter(x => x.zone === 'pool');
+  $('poolCount').textContent = unranked.length;
+
+  const visible = q ? unranked.filter(x => x.name.toLowerCase().includes(q)) : unranked;
+  if (!visible.length) {
+    pool.innerHTML = `<div style="margin:auto;padding:24px;opacity:.65;font-size:15px">${unranked.length ? 'No matching items in pool 🔍' : 'All items ranked! Add more or drag items back here 🎉'}</div>`;
+  } else {
+    visible.forEach(item => pool.appendChild(createItemEl(item)));
+  }
+}
+
+function renderAll() {
+  $('listTitle').value = state.title;
+  renderTiers();
+  renderPool();
+  updateAssignBar();
+}
+
+/* ───────── Tap-to-Assign Bar & Direct Tier Click ───────── */
+function selectItem(id) {
+  selectedItemId = id;
+  document.querySelectorAll('.t-item').forEach(el => el.classList.toggle('selected', el.dataset.id === id));
+  document.querySelectorAll('.tier-row').forEach(row => row.classList.toggle('can-assign', Boolean(id)));
+  updateAssignBar();
+}
+
+function updateAssignBar() {
+  const bar = $('assignBar');
+  const item = state.items.find(x => x.id === selectedItemId);
+  if (!item) {
+    bar.classList.remove('show');
+    return;
+  }
+  $('assignLabel').innerHTML = `Move <b>${esc(item.name)}</b> to:`;
+  const btns = $('assignButtons');
+  btns.innerHTML = '';
+  state.tiers.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'ab-pill';
+    b.type = 'button';
+    b.style.backgroundColor = t.color;
+    b.textContent = t.label;
+    b.onclick = () => {
+      moveItem(item.id, t.id);
+      selectItem(null);
+    };
+    btns.appendChild(b);
+  });
+  if (item.zone !== 'pool') {
+    const pb = document.createElement('button');
+    pb.className = 'ab-cancel';
+    pb.type = 'button';
+    pb.textContent = 'Unranked Pool';
+    pb.onclick = () => {
+      moveItem(item.id, 'pool');
+      selectItem(null);
+    };
+    btns.appendChild(pb);
+  }
+  bar.classList.add('show');
+}
+
+/* ───────── Modals ───────── */
+function openPopup(modalEl) {
+  if (!modalEl || modalEl.classList.contains('show')) return;
+  modalEl.classList.add('show');
+  play(sndSelect);
+}
+
+function closePopup(modalEl, playSound = true) {
+  if (!modalEl || !modalEl.classList.contains('show')) return;
+  modalEl.classList.remove('show');
+  if (playSound) play(sndCompare);
+}
+
+function openTierModal(tierId) {
+  const tier = state.tiers.find(t => t.id === tierId);
+  if (!tier) return;
+  editingTierId = tierId;
+  $('tmLabel').value = tier.label;
+  $('tmColor').value = tier.color;
+  openPopup($('tierModal'));
+}
+
+function initColorSwatches() {
+  const wrap = $('colorSwatches');
+  COLOR_PRESETS.forEach(hex => {
+    const d = document.createElement('div');
+    d.className = 'c-dot';
+    d.style.backgroundColor = hex;
+    d.onclick = () => { $('tmColor').value = hex; };
+    wrap.appendChild(d);
+  });
+}
+
+/* ───────── Export Image ───────── */
+async function exportTierListImage() {
+  if (typeof html2canvas === 'undefined') {
+    toast('Image exporter still loading, try again in a second!');
+    return;
+  }
+  toast('Rendering image... 📸');
+  const target = $('captureArea');
+  const controls = target.querySelectorAll('.tier-controls');
+  controls.forEach(c => c.style.display = 'none');
+  target.querySelectorAll('.empty-hint').forEach(h => h.classList.remove('empty-hint'));
+
+  try {
+    const canvas = await html2canvas(target, {
+      backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#9a49aa',
+      useCORS: true,
+      allowTaint: true,
+      scale: 2
+    });
+    const link = document.createElement('a');
+    const slug = (state.title || 'tier-list').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    link.download = `${slug}-blooktools.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    play(sndGood);
+    toast('Tier list saved as PNG! 🎉');
+  } catch (err) {
+    toast('Could not export image due to external image CORS.');
+  } finally {
+    controls.forEach(c => c.style.display = '');
+    renderTiers();
+  }
+}
+
+/* ───────── Themes & Effects (BlookTools Engine) ───────── */
+const FX = { kind: 'none', timer: null };
+const BLOOKS = ['chick','dragon','cow','blueastronaut','springdragon','partypig'].map(n => `https://ac.blooket.com/marketassets/blooks/${n}.svg`);
+const fw = (() => {
+  const cv = $('fwc'), ctx = cv.getContext('2d');
+  let w, h, on = false, raf, R = [], S = [], last = 0, gap = 800;
+  const C = ['#ff4d4d','#fff','#5c8bff','#ffd700'], r = (a, b) => Math.random() * (b - a) + a;
+  const size = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; }; size(); addEventListener('resize', size);
+  function boom(x, y, c) { for (let i = 0, n = r(50, 80); i < n; i++) { const a = r(0, 6.283), s = r(1.5, 7); S.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, c, l: 1, dc: r(.015, .025), z: r(1.8, 3.2) }); } }
+  function loop(t) {
+    if (!on) return;
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'source-over';
+    if (t - last > gap) { R.push({ x: r(w * .12, w * .88), y: h + 10, ty: r(h * .14, h * .42), vx: r(-.5, .5), vy: r(-10.5, -8.5), c: C[Math.floor(r(0, 4))], tr: [] }); last = t; gap = r(600, 1300); }
+    R = R.filter(k => { k.tr.push([k.x, k.y]); if (k.tr.length > 6) k.tr.shift(); k.vy += .09; k.x += k.vx; k.y += k.vy; ctx.strokeStyle = k.c; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.beginPath(); k.tr.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.lineTo(k.x, k.y); ctx.stroke(); if (k.vy >= -.6 || k.y <= k.ty) { boom(k.x, k.y, k.c); return false; } return true; });
+    S = S.filter(p => { p.vy += .05; p.vx *= .97; p.vy *= .97; p.x += p.vx; p.y += p.vy; p.l -= p.dc; if (p.l <= 0) return false; ctx.globalAlpha = p.l; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.z, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; return true; });
+    raf = requestAnimationFrame(loop);
+  }
+  return { start() { if (on) return; on = true; R = []; S = []; last = 0; raf = requestAnimationFrame(loop); }, stop() { on = false; cancelAnimationFrame(raf); ctx.clearRect(0, 0, w, h); R = []; S = []; } };
+})();
+
+function spawn(kind, seed) {
+  const e = document.createElement('div'), rnd = Math.random, s = kind === 'snow' ? 3 + rnd() * 5 : kind === 'blooks' ? 50 + rnd() * 50 : 18 + rnd() * 16, d = kind === 'blooks' ? 14 + rnd() * 8 : 5 + rnd() * 5;
+  e.className = 'fxp ' + kind; e.style.cssText = `--x:${rnd() * 100}vw;--s:${s}px;--d:${d}s;--dx:${(rnd() - .5) * 160}px;--r:${kind === 'snow' ? 0 : (rnd() - .5) * 720}deg`;
+  if (seed) e.style.animationDelay = '-' + (rnd() * d) + 's';
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  if (kind === 'petals') e.textContent = pick(['🌸','🌸','🌼']);
+  else if (kind === 'leaves') e.textContent = pick(['🍂','🍁','🍃']);
+  else if (kind === 'blooks') e.innerHTML = `<img src="${pick(BLOOKS)}" alt="">`;
+  $('fx').appendChild(e); e.addEventListener('animationend', () => e.remove());
+}
+
+function setFx(k) {
+  if (FX.kind === k) return; FX.kind = k; clearInterval(FX.timer); FX.timer = null; fw.stop(); document.querySelectorAll('.fxp').forEach(e => e.remove());
+  if (reduce || k === 'none') return;
+  if (k === 'fireworks') { fw.start(); return; }
+  const gap = { snow: 140, petals: 380, leaves: 340, blooks: 2600 }[k] || 400, seed = { snow: 25, petals: 10, leaves: 10, blooks: 4 }[k] || 8;
+  for (let i = 0; i < seed; i++) spawn(k, true);
+  FX.timer = setInterval(() => { if (!document.hidden) spawn(k); }, gap);
+}
+
+const SEASONS = ['winter','spring','autumn','independence'], FXMAP = { normal: 'none', dark: 'none', winter: 'snow', spring: 'petals', autumn: 'leaves', independence: 'fireworks' };
+const THEME_MSG = { normal: 'Normal theme on ☀️', dark: 'Dark mode on 🌙', winter: 'Winter ❄️', spring: 'Spring 🌸', autumn: 'Autumn 🍂', independence: 'Independence 🎆', custom: 'Custom theme 🎨' };
+const DEFC = { top: '#0bc2cf', bottom: '#349aef', accent: '#9a49aa', fx: 'none' };
+let custom = (() => { try { return { ...DEFC, ...JSON.parse(localStorage.getItem(CUSTKEY)) }; } catch (e) { return { ...DEFC }; } })();
+const saveCustom = () => { try { localStorage.setItem(CUSTKEY, JSON.stringify(custom)); } catch (e) {} };
+function syncCustom() { $('cTop').value = custom.top; $('cBot').value = custom.bottom; $('cAcc').value = custom.accent; $('cFx').value = custom.fx; }
+function applyTheme(t) {
+  if (t !== 'custom' && !(t in FXMAP)) t = 'normal'; theme = t; document.documentElement.setAttribute('data-theme', t);
+  t === 'custom' ? btCustom(custom) : btClearCustom();
+  document.querySelectorAll('.sw[data-theme]').forEach(e => e.classList.toggle('active', e.dataset.theme === t));
+  $('swSeason').classList.toggle('active', SEASONS.includes(t));
+  if (SEASONS.includes(t)) $('seasonSub').classList.add('show');
+  if (t === 'custom') { $('customPanel').classList.add('show'); syncCustom(); }
+  setFx(t === 'custom' ? custom.fx : FXMAP[t]);
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+}
+function loadTheme() {
+  let t = 'normal';
+  try { const saved = localStorage.getItem(THEME_KEY); if (saved) t = saved; } catch (e) {}
+  applyTheme(t);
+}
+function hsl(h, s, l) { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return '#' + [f(0), f(8), f(4)].map(x => ('0' + Math.round(x * 255).toString(16)).slice(-2)).join(''); }
+function customChanged() { saveCustom(); theme === 'custom' ? (btCustom(custom), setFx(custom.fx)) : applyTheme('custom'); }
+function bindBtn(el, fn) { el.addEventListener('click', fn); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } }); }
+
+/* ───────── Events Init ───────── */
+document.addEventListener('DOMContentLoaded', () => {
+  loadTheme();
+  loadState();
+  initColorSwatches();
+  setupDropZone($('dockPool'), 'pool');
+  $('dockPool').addEventListener('click', e => {
+    if (!selectedItemId) return;
+    if (e.target.closest('.t-item')) return;
+    const item = state.items.find(x => x.id === selectedItemId);
+    if (item && item.zone !== 'pool') {
+      e.stopPropagation();
+      const targetId = selectedItemId;
+      selectItem(null);
+      moveItem(targetId, 'pool');
+    }
+  });
+  renderAll();
+
+  const T = $('titleBtn');
+  T.innerHTML = [...'BlookTools'].map((ch, i) => `<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
+  bindBtn(T, () => { $('ov').classList.add('show'); $('sidebar').classList.add('show'); });
+  const closeSidebar = () => { $('ov').classList.remove('show'); $('sidebar').classList.remove('show'); };
+  $('sbClose').onclick = closeSidebar;
+  $('ov').onclick = closeSidebar;
+  $('homeBtn').onclick = () => { window.location.href = '/#h'; };
+
+  document.querySelectorAll('.sw[data-theme]').forEach(e => bindBtn(e, () => { const t = e.dataset.theme; applyTheme(t); toast(THEME_MSG[t]); }));
+  bindBtn($('swSeason'), () => $('seasonSub').classList.toggle('show'));
+  $('cTop').oninput = e => { custom.top = e.target.value; customChanged(); };
+  $('cBot').oninput = e => { custom.bottom = e.target.value; customChanged(); };
+  $('cAcc').oninput = e => { custom.accent = e.target.value; customChanged(); };
+  $('cFx').onchange = e => { custom.fx = e.target.value; customChanged(); };
+  $('cRand').onclick = () => { const h = Math.random() * 360; custom = { ...custom, top: hsl(h, 70, 32), bottom: hsl((h + 40) % 360, 75, 48), accent: hsl((h + 180) % 360, 55, 42) }; syncCustom(); customChanged(); toast('Randomized! 🎲'); };
+  $('cReset').onclick = () => { custom = { ...DEFC }; syncCustom(); customChanged(); toast('Custom theme reset'); };
+  syncCustom();
+
+  $('muteBtn').onclick = () => {
+    muted = !muted;
+    $('muteIcon').className = muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+    toast(muted ? 'Sound effects muted' : 'Sound effects on');
+  };
+
+  // List Title
+  $('listTitle').addEventListener('input', e => {
+    state.title = e.target.value;
+    saveState();
+  });
+
+  // Toolbar Actions
+  $('addTierBtn').onclick = () => {
+    const color = COLOR_PRESETS[state.tiers.length % COLOR_PRESETS.length];
+    state.tiers.push({ id: uid(), label: 'NEW', color });
+    saveState(); renderAll();
+    play(sndGood);
+    toast('Added new tier row!');
+  };
+
+  $('addItemBtn').onclick = () => {
+    $('imName').value = '';
+    $('imImgUrl').value = '';
+    $('imFile').value = '';
+    openPopup($('itemModal'));
+    $('imName').focus();
+  };
+
+  $('presetSelectBtn').onclick = () => openPopup($('presetModal'));
+  $('exportImgBtn').onclick = exportTierListImage;
+
+  $('resetBoardBtn').onclick = () => {
+    state.tiers = DEFAULT_TIERS.map(t => ({ ...t }));
+    state.items.forEach(x => x.zone = 'pool');
+    selectItem(null);
+    saveState(); renderAll();
+    play(sndCompare);
+    toast('Reset ranks to S, A, B, C, D, F & returned items to pool!');
+  };
+
+  $('clearPoolBtn').onclick = () => {
+    const before = state.items.length;
+    state.items = state.items.filter(x => x.zone !== 'pool');
+    if (state.items.length < before) {
+      selectItem(null);
+      saveState(); renderAll();
+      toast('Cleared unranked pool');
+    }
+  };
+
+  $('poolSearch').addEventListener('input', renderPool);
+  $('assignCancel').onclick = () => selectItem(null);
+  document.addEventListener('click', () => { if (selectedItemId) selectItem(null); });
+
+  // Tier Modal
+  $('tmSave').onclick = () => {
+    const tier = state.tiers.find(t => t.id === editingTierId);
+    if (tier) {
+      tier.label = ($('tmLabel').value.trim() || tier.label).slice(0, 24);
+      tier.color = $('tmColor').value;
+      saveState(); renderAll();
+      toast('Updated tier!');
+    }
+    closePopup($('tierModal'));
+  };
+  $('tmClearRow').onclick = () => {
+    state.items.forEach(x => { if (x.zone === editingTierId) x.zone = 'pool'; });
+    saveState(); renderAll();
+    closePopup($('tierModal'));
+    toast('Moved row items back to pool');
+  };
+  $('tmClose').onclick = () => closePopup($('tierModal'));
+
+  // Add Item Modal
+  $('imAdd').onclick = () => {
+    const name = $('imName').value.trim();
+    const url = $('imImgUrl').value.trim();
+    const files = $('imFile').files;
+
+    if (files && files.length > 0) {
+      let loaded = 0;
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const itemName = name || file.name.replace(/\.[^/.]+$/, '');
+          state.items.push({ id: uid(), name: itemName, img: ev.target.result, zone: 'pool' });
+          loaded++;
+          if (loaded === files.length) {
+            saveState(); renderAll();
+            play(sndGood);
+            toast(`Added ${loaded} custom item(s)!`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      closePopup($('itemModal'), false);
+      return;
+    }
+
+    if (!name && !url) {
+      toast('Enter a name or image URL!');
+      return;
+    }
+    state.items.push({ id: uid(), name: name || 'Custom Item', img: url, zone: 'pool' });
+    saveState(); renderAll();
+    play(sndGood);
+    toast('Added item to pool!');
+    closePopup($('itemModal'), false);
+  };
+  $('imClose').onclick = () => closePopup($('itemModal'));
+
+  // Presets Modal
+  $('preBlooktubers').onclick = () => {
+    state.title = 'Blooktuber Tier List';
+    state.items = makeItemsFromList(BLOOKTUBERS);
+    saveState(); renderAll();
+    play(sndGood);
+    toast('Loaded all 59 Blooktubers!');
+    closePopup($('presetModal'), false);
+  };
+  $('preEmpty').onclick = () => {
+    state.title = 'My Custom Tier List';
+    state.items = [];
+    saveState(); renderAll();
+    toast('Cleared items for a blank canvas!');
+    closePopup($('presetModal'));
+  };
+  $('preClose').onclick = () => closePopup($('presetModal'));
+
+  // Backdrop click & Escape key close modals
+  ['tierModal', 'itemModal', 'presetModal'].forEach(id => {
+    $(id).addEventListener('click', e => { if (e.target.id === id) closePopup($(id)); });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      ['tierModal', 'itemModal', 'presetModal'].forEach(id => closePopup($(id)));
+      closeSidebar();
+      selectItem(null);
+    }
+  });
+});
+</script>
+</body>
+</html>
