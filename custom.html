@@ -4558,8 +4558,7 @@ function applyImportCode() {
         }
     };
 
-    // Find declaration candidates and extract the full array/object expression
-    // using bracket depth, so copied full-page HTML/JS works too.
+
     const extractVar = (name) => {
         const declarationRegex = new RegExp('(?:let|const|var)\\s+' + name + '\\s*=\\s*', 'g');
         let match;

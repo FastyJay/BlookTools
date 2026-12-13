@@ -1987,7 +1987,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowRight' || e.key === '2') hlPick(1);
 });
 
-// Broken profile pictures fall back to a blook instead of an empty circle.
+// Broken profile pictures fall back to a blook instead of an empty circle. yes
 document.addEventListener('error', e => {
   const t = e.target;
   if (t.tagName === 'IMG' && t.getAttribute('src') && t.src !== FALLBACK_IMG && !t.classList.contains('blook')) t.src = FALLBACK_IMG;
